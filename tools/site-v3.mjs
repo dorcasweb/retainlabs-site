@@ -121,3 +121,30 @@ export function chrome($,txt){
     if($(a).next().length&&/visibility/i.test(txt($,$(a).next()))) return;
     const c1=$(a).clone().attr('href','/services/online-visibility-pack').text('Online Visibility & SEO'); const c2=$(a).clone().attr('href','/services/marketing-ai-automation').text('CRM, AI & Automation'); $(a).after(c2).after(c1); });
 }
+
+// ---- pricing: complete catalogue + enterprise category + independent NGN/USD
+export function pricing($,txt){
+  const sec=$('#r section').filter((_,s)=>/Retention systems and follow-up/.test(txt($,s))).first();
+  if(!sec.length||sec.find('#enterprise').length) return;
+  const hero=$('#r section').first();
+  hero.find('p').filter((_,p)=>/^Every service has a starting price/.test(txt($,p))).text('Starting prices are shown in naira and US dollars. Each currency is priced independently. Services without a published price are a custom quote, confirmed in writing before work begins.');
+  hero.find('*').filter((_,e)=>$(e).children().length===0&&/Naira and USD, at about/.test(txt($,e))).text('Naira and USD prices set independently');
+  const grid='display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:12px;';
+  const row=(a,i)=>`<div style="${grid}padding:14px 20px;font-size:14.5px;border-top:1px solid #E3E9DC;background:${i%2?'#FBFCF8':'#fff'}"><span style="font-weight:600">${a[0]}</span><span>${a[1]}</span><span>${a[2]}</span><span style="color:#4A6063">${a[3]}</span></div>`;
+  const table=(title,rows)=>`<div style="margin-bottom:28px"><div style="font-weight:700;font-size:20px;margin-bottom:12px">${title}</div><div style="border:1px solid #E3E9DC;border-radius:16px;overflow:hidden"><div style="${grid}background:#02292E;color:#fff;border-radius:16px 16px 0 0;padding:14px 20px;font-size:13px;font-weight:700"><span>Service</span><span>NGN (from)</span><span>USD (from)</span><span>Timeline</span></div>${rows.map(row).join('')}</div></div>`;
+  const cq=['Custom quote','Custom quote'];
+  const newTable=table('Online visibility, CRM and automation',[
+    ['Online Visibility Pack',...cq,'Scoped after a call'],
+    ['Google Business Profile optimisation',...cq,'Scoped after a call'],
+    ['Search engine optimisation',...cq,'Monthly or project'],
+    ['CRM implementation',...cq,'Scoped after a call'],
+    ['Business process automation',...cq,'Scoped after a call'],
+    ['Digital transformation consulting',...cq,'Scoped after a call']]);
+  const blocks=sec.children('div');
+  const web=blocks.filter((_,d)=>/^Website design and fixes/.test(txt($,d))).first();
+  (web.length?web:blocks.first()).after(newTable);
+  const train=sec.children('div').filter((_,d)=>/^Team training/.test(txt($,d))).first();
+  train.find('div').first().text('Corporate team training (one team or department)');
+  const ent=`<div id="enterprise" style="margin-bottom:12px;background:#02292E;color:#fff;border-radius:28px;padding:36px 40px;display:flex;flex-wrap:wrap;gap:24px 48px"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px"><div style="font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#AEDC31">CUSTOM PROPOSAL</div><div style="font-weight:700;font-size:26px;line-height:1.2">Enterprise &amp; Institutional Training</div><p style="margin:0;font-size:15.5px;line-height:1.65;color:#C9D6D3">The workshop prices above cover one team or department. Banks, universities, hospitals, government institutions and other large organisations are quoted separately.</p><a href="/contact#quote" class="btn" style="align-self:flex-start;background:#AEDC31;color:#02292E;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px">Request a custom proposal</a></div><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:9px;font-size:15px">${['Multiple departments','Large participant groups','Customised training materials','Multiple facilitators','Travel and accommodation','Post-training implementation','Employee assessments','Extended consulting support'].map(x=>`<div style="display:flex;gap:10px"><span style="color:#AEDC31;font-weight:700">✓</span>${x}</div>`).join('')}</div></div>`;
+  train.after(ent);
+}

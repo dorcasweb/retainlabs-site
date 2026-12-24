@@ -2,7 +2,7 @@
 // Run after `node tools/build.mjs` (npm run regen does both).
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
-import {relatedFor,relatedSection,platforms,industry,wording,guideCards,chrome} from './site-v3.mjs';
+import {relatedFor,relatedSection,platforms,industry,wording,guideCards,chrome,pricing} from './site-v3.mjs';
 import * as V4 from './home-v4.mjs';
 import {growth,hello,numbers,builtFor,faqExtra} from './home-v3.mjs';
 import {channelCards,workSection,resultsBody,playbooksSection,faqKeep,newsletterCopy} from './home-sections.mjs';
@@ -140,8 +140,9 @@ for(const f of files){
     res.find('p').first().text('Real numbers from real client work, measured against what matters to the business.');
     const abImgs=['/img/founder-portrait.jpg','/img/training-2.jpg','/img/founder-desk.jpg'];
     const faqS=by4('Questions, answered');
+    const keep6=[0,3,4,6,7,9];
     const faqItems=faqS.find('button[aria-expanded]').map((_,b)=>$(b).parent().get(0)).get();
-    if(faqItems.length){ const tpl=$(faqItems[0]); faqItems.forEach(x=>$(x).remove()); const host=faqS.find('div[style*="flex-direction:column;gap:10px"]').first(); for(const [q,a] of V4.faqs){ const c=tpl.clone(); const btn=c.find('button'); const sp=btn.find('span').clone(); btn.empty().text(q).append(sp); c.children('div').last().text(a); host.append(c); } }
+    if(faqItems.length){ const tpl=$(faqItems[0]); faqItems.forEach(x=>$(x).remove()); const host=faqS.find('div[style*="flex-direction:column;gap:10px"]').first(); for(const [q,a] of V4.faqs.filter((_,i)=>keep6.includes(i))){ const c=tpl.clone(); const btn=c.find('button'); const sp=btn.find('span').clone(); btn.empty().text(q).append(sp); c.children('div').last().text(a); host.append(c); } }
     faqS.find('h2').first().html('Questions you <em style="font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00">may have.</em>');
     const quote=by4('Tell us what you need');
     const chipT=['Website design','Online visibility and SEO','Email and customer retention','CRM and AI automation','Corporate training','Not sure yet'];
@@ -154,7 +155,10 @@ for(const f of files){
     nl.find('p').first().text('The Follow-Up Brief: practical insights on digital marketing, business automation, AI, customer retention and workplace productivity.');
     nl.find('a[data-nl]').text('Subscribe');
     const mk=h=>$(h).get(0);
-    const keep=[hs.get(0),plat.get(0),mk(V4.ways),mk(V4.problems),mk(V4.services),mk(V4.solutions),mk(V4.industries),mk(V4.training),mk(V4.packages),res.get(0),mk(V4.about(abImgs)),mk(V4.resources),faqS.get(0),quote.get(0),cta.get(0),nl.get(0)];
+    const testi=(()=>{ try{ const ow=cheerio.load(fs.readFileSync('src/fragments/Our-Work.html','utf8')); const cards=ow('div').filter((_,d)=>/^★★★★★ 5\.0/.test(ow(d).text().trim())&&ow(d).text().length>110&&ow(d).text().length<420&&!ow(d).find('div').filter((_,x)=>/^★★★★★ 5\.0/.test(ow(x).text().trim())&&ow(x).text().length>110).length).toArray().slice(0,3); if(!cards.length) return null; const items=cards.map(c=>'<div style="flex:1 1 320px;background:#fff;border:1px solid #E3E9DC;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">'+ow(c).html()+'</div>').join(''); return '<section class="rv" style="max-width:1240px;margin:0 auto;padding:48px 24px;box-sizing:border-box"><div style="text-align:center;margin-bottom:36px"><h2 style="margin:0;font-size:44px;line-height:1.07;letter-spacing:-0.03em">What clients <em style="font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00">say</em></h2></div><div style="display:flex;flex-wrap:wrap;gap:20px">'+items+'</div></section>'; }catch(e){ return null; } })();
+    const keep=[hs.get(0),plat.get(0),mk(V4.ways),mk(V4.services),mk(V4.solutions),mk(V4.industries),mk(V4.training),mk(V4.packages),res.get(0),...(testi?[mk(testi)]:[]),mk(V4.about(abImgs)),faqS.get(0),quote.get(0)];
+    // newsletter moves into the footer
+    $('#r footer').first().children().first().prepend('<div style="flex:0 0 100%;box-sizing:border-box;padding:0 0 28px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:28px"><div style="flex:1 1 320px"><div style="font-weight:700;font-size:20px;color:#fff">The Follow-Up Brief</div><div style="font-size:14.5px;line-height:1.5;color:#B9C9C6">Practical ideas on digital marketing, automation and AI. Free, one idea per issue.</div></div><div style="flex:1 1 380px;display:flex;gap:10px"><input type="email" placeholder="you@company.com" style="flex:1;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:13px 20px;font-size:15px;font-family:inherit"><a href="#" data-nl="" style="background:#AEDC31;color:#02292E;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px">Subscribe</a></div></div>');
     if(keep.every(Boolean)){
       const first=secs4()[0]; $(first).before('<i id="homemark"></i>');
       secs4().forEach(e=>{ if(!keep.includes(e)) $(e).remove(); });
@@ -168,7 +172,7 @@ for(const f of files){
   platforms($,name,txt); industry($,name,txt); 
   { const rk=relatedFor(name); if(rk){ const sec=$('#r section').toArray().find(x=>/^Related\s*reading/.test(txt($,x))); if(sec) $(sec).replaceWith(relatedSection(rk)); } }
   $('#r').find('div').filter((_,d)=>$(d).children().length===0&&/^Guide · Live$/.test(txt($,d))&&/Segmentation/.test(txt($,$(d).parent()))).each((_,d)=>$(d).text('Guide · Coming soon'));
-  wording($); guideCards($,txt); chrome($,txt);
+  wording($); guideCards($,txt); chrome($,txt); if(name==='Pricing') pricing($,txt);
 
   fs.writeFileSync(dir+f,$('#r').html());
 }
