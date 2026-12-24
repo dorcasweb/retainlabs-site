@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import LeakQuiz from '../components/LeakQuiz.astro';
 import html from '../fragments/Leak-Check.html?raw';
+const [a,b]=html.split('<!--QUIZ-->');
 ---
-<Base title="Follow-Up Leak Check | RetainLabs" description="A free 3-minute check to see where customers drop off." path="/leak-check"><Fragment set:html={html} /></Base>
+<Base title="Follow-Up Leak Check | RetainLabs" description="A free 3-minute check to see where customers drop off." path="/leak-check"><Fragment set:html={a} /><LeakQuiz /><Fragment set:html={b} /></Base>

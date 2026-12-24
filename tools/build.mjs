@@ -157,6 +157,11 @@ export function build(){
     html=html.replace(/(<div style="[^"]*">)<div style="display:flex;justify-content:space-between;gap:16px;font-weight:600"><span>([^<]+)<\/span><span style="color:#4F7A00">\+<\/span><\/div>(<\/div>)/g,(m,open,q,close)=>{
       const a=FAQ_ANS[q]; if(!a){console.log('  no FAQ answer:',file,q);return m;}
       return `${open.replace('<div ','<div data-faq ')}<div class="faq-q" style="display:flex;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer"><span>${q}</span><span class="faq-i" style="color:#4F7A00">+</span></div><div class="faq-a" hidden style="margin-top:8px;font-size:15px;line-height:1.6;color:#4A6063;font-weight:400">${a}</div>${close}`;});
+    if(file==='Leak-Check'){
+      html=html.replace(/href="\/leak-check"([^>]*>)(Start the check|Take the free Leak Check \(3 min\))/g,'href="#quiz"$1$2');
+      const hi=html.indexOf('<div id="how"></div>'); const si=html.lastIndexOf('<section',hi);
+      html=html.slice(0,si)+'<!--QUIZ-->'+html.slice(si);
+    }
     fs.writeFileSync(`src/fragments/${file}.html`,html);
     fs.writeFileSync(`src/fragments/${file}.css`,style);
     const name=route==='/'?'index':route.slice(1);
@@ -164,6 +169,9 @@ export function build(){
     const out=`src/pages/${name}.astro`;
     fs.mkdirSync(`src/pages/${dir}`,{recursive:true});
     const depth=name.split('/').length-1;const rel='../'.repeat(depth);
+    if(file==='Leak-Check'){
+      fs.writeFileSync(out,`---\nimport Base from '${rel}../layouts/Base.astro';\nimport LeakQuiz from '${rel}../components/LeakQuiz.astro';\nimport html from '${rel}../fragments/${file}.html?raw';\nconst [a,b]=html.split('<!--QUIZ-->');\n---\n<Base title=${JSON.stringify(title)} description=${JSON.stringify(desc)} path=${JSON.stringify(route)}><Fragment set:html={a} /><LeakQuiz /><Fragment set:html={b} /></Base>\n`); continue;
+    }
     fs.writeFileSync(out,`---\nimport Base from '${rel}../layouts/Base.astro';\nimport html from '${rel}../fragments/${file}.html?raw';\n---\n<Base title=${JSON.stringify(title)} description=${JSON.stringify(desc)} path=${JSON.stringify(route)}><Fragment set:html={html} /></Base>\n`);
   }
 }

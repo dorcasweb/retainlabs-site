@@ -1,0 +1,121 @@
+---
+const areas = [
+  { key: 'Speed to reply', q: 'How quickly does a new enquiry get a first reply?', o: ['Same day, usually within an hour', 'Within a day or two', 'It depends, or it can get missed'],
+    leak: 'Slow first replies', why: 'Most people buy from whoever answers first. Every hour of silence gives a competitor time to reply.',
+    fix: 'Write a three-line first-reply template and agree who answers within one hour in working hours. Add an auto-reply that sets expectations outside those hours.' },
+  { key: 'Follow-up after silence', q: 'If an enquiry goes quiet, what happens next?', o: ['We follow up two or three times on a set schedule', 'Sometimes, if someone remembers', 'Nothing. We wait for them to come back'],
+    leak: 'No follow-up after silence', why: 'Many people who go quiet are still interested. They were busy, not gone.',
+    fix: 'Set three short follow-ups: day 2, day 5 and day 10. Each one has a single, clear next step.' },
+  { key: 'After the first sale', q: 'What happens after a customer pays for the first time?', o: ['A thank-you, a delivery update and a check-in', 'A thank-you message only', 'Nothing until they message us'],
+    leak: 'Silence after the first sale', why: 'The first two weeks decide whether a new customer buys again.',
+    fix: 'Send a thank-you within 24 hours, a how-to or care tip around day 3, and ask for feedback around day 7.' },
+  { key: 'Reorder and rebooking', q: 'How do customers know it is time to buy or book again?', o: ['We remind them at the right time', 'We post on social media and hope they see it', 'They have to remember on their own'],
+    leak: 'No reorder or rebooking reminders', why: 'Customers rarely forget you on purpose. They just get busy.',
+    fix: 'Work out how long customers usually wait between purchases, then send a friendly reminder shortly before that point.' },
+  { key: 'Win-back', q: 'Do you contact customers who have not bought in a while?', o: ['Yes, with a regular message', 'Occasionally, such as during promotions', 'No'],
+    leak: 'Past customers are left alone', why: 'Someone who has bought from you before is easier to win than a stranger.',
+    fix: 'List customers who have not bought in 60 to 90 days. Send a personal "we miss you" message with one simple question or offer.' },
+  { key: 'Customer records', q: 'Where do you keep customer details and notes?', o: ['One place, kept up to date', 'Spread across phones, chats and sheets', 'Mostly in someone\'s head'],
+    leak: 'Scattered customer records', why: 'You cannot follow up with people you cannot find.',
+    fix: 'Start one simple sheet: name, contact, last purchase, next step and who owns it. Move your most recent customers in first.' },
+  { key: 'Team habit', q: 'Does your team follow up in the same way every time?', o: ['Yes, there is a routine and someone owns it', 'Some people do, some do not', 'There is no set routine'],
+    leak: 'Follow-up depends on who is on shift', why: 'A good process beats good intentions. Without an owner, follow-up slips when work gets busy.',
+    fix: 'Name one owner and hold a ten-minute weekly review of open enquiries and quiet customers.' },
+  { key: 'Website capture', q: 'What happens when someone visits your website but does not buy or enquire?', o: ['We capture their contact and follow up', 'There is a contact form, but little else', 'Nothing. They leave'],
+    leak: 'Website visitors leave without a trace', why: 'Most visitors are not ready on the first visit. If you cannot reach them again, they are lost.',
+    fix: 'Add one clear sign-up or WhatsApp button with a reason to use it, such as a guide, a quote or a reminder.' },
+];
+---
+<section id="quiz" style="max-width:860px;margin:0 auto;padding:24px 24px 56px;box-sizing:border-box;scroll-margin-top:90px">
+  <div id="lc-card" style="background:#fff;border:1px solid #E3E9DC;border-radius:32px;padding:36px;box-shadow:0 24px 60px rgba(2,41,46,.07)">
+    <div id="lc-intro" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+      <div style="background:#EAF5C9;color:#4F7A00;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600">Free tool · 3 minutes</div>
+      <h2 style="margin:0;font-size:38px;line-height:1.08;letter-spacing:-0.03em">Take the Follow-Up Leak Check</h2>
+      <p style="margin:0;color:#4A6063;font-size:17px;line-height:1.6">Eight quick questions about how you follow up with enquiries and customers. You get a score and your biggest leak straight away, with no sign-up.</p>
+      <button type="button" id="lc-start" class="btn" style="background:#02292E;color:#fff;border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;cursor:pointer">Start the check</button>
+    </div>
+    <div id="lc-q" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#4A6063;margin-bottom:10px"><span id="lc-count">Question 1 of 8</span><span id="lc-area" style="font-weight:600;color:#4F7A00"></span></div>
+      <div style="height:6px;border-radius:99px;background:#E3E9DC;margin-bottom:26px"><div id="lc-bar" style="height:100%;width:0;border-radius:99px;background:#AEDC31;transition:width .25s"></div></div>
+      <h3 id="lc-qtext" style="margin:0 0 20px;font-size:26px;line-height:1.2;letter-spacing:-0.02em"></h3>
+      <div id="lc-opts" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:24px"><button type="button" id="lc-back" style="background:#fff;border:1px solid #CBD8D5;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;color:#02292E">Back</button><span style="font-size:13px;color:#4A6063;align-self:center">Pick the answer that is closest.</span></div>
+    </div>
+    <div id="lc-res" hidden></div>
+  </div>
+</section>
+<script is:inline define:vars={{ areas }}>
+(function () {
+  var $ = function (s) { return document.getElementById(s); };
+  var ans = [], i = 0, plan = false;
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  function show(id) { ['lc-intro', 'lc-q', 'lc-res'].forEach(function (x) { $(x).hidden = x !== id; }); $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function render() {
+    var a = areas[i];
+    $('lc-count').textContent = 'Question ' + (i + 1) + ' of 8'; $('lc-area').textContent = a.key;
+    $('lc-bar').style.width = (i / 8 * 100) + '%'; $('lc-qtext').textContent = a.q;
+    $('lc-back').style.visibility = i === 0 ? 'hidden' : 'visible';
+    var box = $('lc-opts'); box.innerHTML = '';
+    a.o.forEach(function (t, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      var on = ans[i] === 2 - k;
+      b.style.cssText = 'text-align:left;padding:16px 18px;border-radius:16px;font-size:16px;cursor:pointer;font-family:inherit;border:1px solid ' + (on ? '#02292E' : '#CBD8D5') + ';background:' + (on ? '#EAF5C9' : '#fff') + ';color:#02292E';
+      b.addEventListener('click', function () { ans[i] = 2 - k; if (i < 7) { i++; render(); } else { result(); } });
+      box.appendChild(b);
+    });
+  }
+  function scoreOf() {
+    var total = ans.reduce(function (s, v) { return s + v; }, 0);
+    var order = areas.map(function (a, k) { return { k: k, s: ans[k] }; }).sort(function (x, y) { return x.s - y.s || x.k - y.k; });
+    return { pct: Math.round(total / 16 * 100), order: order };
+  }
+  function bars() {
+    return areas.map(function (a, k) {
+      var w = ans[k] / 2 * 100, c = ans[k] === 2 ? '#AEDC31' : ans[k] === 1 ? '#E9C85A' : '#E5806B';
+      return '<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="flex:0 0 170px;font-weight:600">' + esc(a.key) + '</span><div style="flex:1;height:10px;border-radius:99px;background:#E3E9DC"><div style="height:100%;width:' + Math.max(w, 6) + '%;border-radius:99px;background:' + c + '"></div></div><span style="flex:0 0 70px;text-align:right;color:#4A6063">' + (ans[k] === 2 ? 'Strong' : ans[k] === 1 ? 'Partly' : 'Leak') + '</span></div>';
+    }).join('');
+  }
+  function verdict(p) { return p >= 75 ? 'A strong base with a few gaps' : p >= 40 ? 'Some leaks worth fixing' : 'Customers are slipping away'; }
+  function result() {
+    var r = scoreOf(), top = areas[r.order[0].k], leaks = r.order.filter(function (o) { return o.s < 2; });
+    var h = '<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-bottom:24px"><div style="flex:0 0 auto;width:140px;height:140px;border-radius:50%;background:conic-gradient(#AEDC31 ' + r.pct + '%,#E3E9DC 0);display:flex;align-items:center;justify-content:center"><div style="width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:36px;font-weight:700;letter-spacing:-0.03em">' + r.pct + '%</span><span style="font-size:12px;color:#4A6063">follow-up score</span></div></div><div style="flex:1 1 280px"><h2 style="margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-0.03em">' + verdict(r.pct) + '</h2><p style="margin:0;color:#4A6063;font-size:16px;line-height:1.55">This is a guide, not an audit. It shows where to look first.</p></div></div>';
+    h += '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px">' + bars() + '</div>';
+    if (leaks.length) { h += '<div style="background:#EAF5C9;border-radius:22px;padding:22px 24px;margin-bottom:22px"><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#4F7A00;margin-bottom:6px">YOUR BIGGEST LEAK</div><div style="font-weight:700;font-size:22px;margin-bottom:6px">' + esc(top.leak) + '</div><div style="color:#2F4A4E;font-size:16px;line-height:1.55">' + esc(top.why) + '</div></div>'; }
+    else { h += '<div style="background:#EAF5C9;border-radius:22px;padding:22px 24px;margin-bottom:22px"><div style="font-weight:700;font-size:20px;margin-bottom:6px">No clear leaks</div><div style="color:#2F4A4E;font-size:16px;line-height:1.55">Your follow-up is in good shape. A free teardown can still show where small gains are hiding.</div></div>'; }
+    h += '<div id="lc-gate"></div>';
+    $('lc-res').innerHTML = h; $('lc-res').hidden = false; $('lc-gate').innerHTML = gate(leaks.length);
+    show('lc-res'); wire(r, top);
+  }
+  function gate(n) {
+    return '<div style="border:1px solid #E3E9DC;border-radius:22px;padding:24px"><div style="font-weight:700;font-size:20px;margin-bottom:6px">Unlock your full plan</div><p style="margin:0 0 14px;color:#4A6063;font-size:15.5px;line-height:1.55">Enter your email to see ' + (n ? 'all ' + n + ' leak' + (n === 1 ? '' : 's') + ', the first fix for each and' : 'the first fixes and') + ' a 14-day checklist. We also email you a copy.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><input id="lc-email" type="email" placeholder="you@company.com" aria-label="Email address" style="flex:1 1 220px;min-width:0;border:1px solid #CBD8D5;border-radius:999px;padding:15px 20px;font-size:15px"><button type="button" id="lc-unlock" class="btn" style="background:#02292E;color:#fff;border:0;border-radius:999px;padding:15px 26px;font-weight:600;font-size:15px;cursor:pointer">Show my plan</button></div><label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:#4A6063;line-height:1.45"><input id="lc-nl" type="checkbox" style="margin-top:3px"> Also send me The Follow-Up Brief, a practical idea every issue. Unsubscribe any time.</label><div id="lc-msg" class="form-msg"></div><div style="font-size:12.5px;color:#4A6063;margin-top:8px">We never sell your email. See our <a href="/privacy" style="text-decoration:underline">Privacy Policy</a>.</div></div>';
+  }
+  function fullPlan(r) {
+    var leaks = r.order.filter(function (o) { return o.s < 2; }), days = [1, 3, 5, 7, 9, 11, 13, 14];
+    var h = '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:22px"><div style="font-weight:700;font-size:22px">Your leaks and first fixes</div>';
+    leaks.forEach(function (o, n) { var a = areas[o.k]; h += '<div style="border:1px solid #E3E9DC;border-radius:18px;padding:18px 20px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:17px">' + (n + 1) + '. ' + esc(a.leak) + '</b><span style="font-size:13px;color:#4A6063">' + esc(a.key) + '</span></div><div style="font-size:15px;color:#4A6063;line-height:1.55;margin:6px 0 8px">' + esc(a.why) + '</div><div style="font-size:15px;line-height:1.55"><b style="color:#4F7A00">First fix:</b> ' + esc(a.fix) + '</div></div>'; });
+    h += '</div><div style="font-weight:700;font-size:22px;margin-bottom:10px">Your 14-day checklist</div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">';
+    leaks.forEach(function (o, n) { var a = areas[o.k]; h += '<label style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5"><input type="checkbox" style="margin-top:4px"><span><b>Day ' + days[Math.min(n, 7)] + ':</b> ' + esc(a.fix) + '</span></label>'; });
+    h += '<label style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5"><input type="checkbox" style="margin-top:4px"><span><b>Day 14:</b> Retake this check and compare your score.</span></label></div>';
+    h += '<div style="background:#02292E;color:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px"><div style="font-weight:700;font-size:20px">Want a second pair of eyes?</div><div style="color:#B9C9C6;font-size:15.5px;line-height:1.55">We offer a free teardown of your real messages, lists and pages. No obligation.</div><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="/contact#quote" style="background:#AEDC31;color:#02292E;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px">Get a free teardown</a><a href="https://wa.me/2347031569653" target="_blank" rel="noopener" style="border:1px solid #3B5A5E;color:#fff;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px">Chat on WhatsApp</a></div></div>';
+    return h;
+  }
+  function wire(r, top) {
+    $('lc-unlock').addEventListener('click', function () {
+      var em = $('lc-email'), msg = $('lc-msg'); if (!em.checkValidity() || !em.value) { em.reportValidity(); return; }
+      var btn = $('lc-unlock'); btn.disabled = true; msg.textContent = 'One moment…'; msg.style.color = '#4A6063';
+      var leaks = r.order.filter(function (o) { return o.s < 2; });
+      fetch('/api/leak-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: em.value, score: r.pct, topLeak: leaks.length ? top.leak : 'None', newsletter: $('lc-nl').checked, answers: ans }) })
+        .then(function (x) { return x.json().catch(function () { return {}; }).then(function (j) { return { ok: x.ok, j: j }; }); })
+        .then(function (x) {
+          // show the plan whether or not the email service is reachable, but tell the person if it was not saved
+          $('lc-gate').innerHTML = fullPlan(r);
+          if (!x.ok) { var n = document.createElement('div'); n.style.cssText = 'font-size:13.5px;color:#4A6063;margin-bottom:14px'; n.textContent = 'We could not email you a copy right now, so take a screenshot of this plan.'; $('lc-gate').insertBefore(n, $('lc-gate').firstChild); }
+        }).catch(function () { $('lc-gate').innerHTML = fullPlan(r); });
+    });
+  }
+  function start() { ans = []; i = 0; render(); show('lc-q'); }
+  $('lc-start').addEventListener('click', start);
+  $('lc-back').addEventListener('click', function () { if (i > 0) { i--; render(); } });
+  document.querySelectorAll('a[href="#quiz"]').forEach(function (a) { a.addEventListener('click', function (e) { if ($('lc-q').hidden && $('lc-res').hidden) { e.preventDefault(); start(); } }); });
+})();
+</script>
