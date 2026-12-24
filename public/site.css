@@ -78,3 +78,9 @@ div:has(>#mainnav)::before{content:'';position:absolute;z-index:-1;top:0;bottom:
 .prose h3{margin:28px 0 10px;font-size:22px;letter-spacing:-0.01em}
 .prose strong{color:#02292E}
 .prose ol{margin:0 0 14px;padding-left:22px}.prose ol li{font-size:17.5px;line-height:1.75;color:#2F4A4E;margin-bottom:6px}
+
+/* v3: more breathing room, premium feel */
+section.rv:not(#top),section[style*="max-width:1240px"]:not(#top),section[style*="max-width:900px"]:not(#top){padding-top:clamp(40px,5vw,64px)!important;padding-bottom:clamp(40px,5vw,64px)!important}
+section > h2,section > div > h2{margin-bottom:28px}
+.prose p{margin-bottom:20px}
+@media (max-width:760px){section.rv:not(#top){padding-left:20px!important;padding-right:20px!important}}

@@ -2,6 +2,8 @@
 // Run after `node tools/build.mjs` (npm run regen does both).
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
+import {relatedFor,relatedSection,platforms,industry,wording,guideCards} from './site-v3.mjs';
+import {growth,hello,numbers,builtFor,faqExtra} from './home-v3.mjs';
 import {channelCards,workSection,resultsBody,playbooksSection,faqKeep,newsletterCopy} from './home-sections.mjs';
 const dir='src/fragments/';
 const files=fs.readdirSync(dir).filter(f=>f.endsWith('.html'));
@@ -85,12 +87,40 @@ for(const f of files){
     nl.find('a[data-nl]').text(newsletterCopy.btn);
     nl.find('div').filter((_,d)=>/^Free\./.test(txt($,d))&&$(d).children().length===0).first().text(newsletterCopy.fine);
     // reorder sections: explain first, then prove, then offer
-    const order=['Websites, email, SMS','Platforms we work with','One growth system','Every customer deserves','How would you like to start','Results we can','Recent work','Check your numbers','Built for businesses','Team training','About RetainLabs','A simple way to start','Free playbooks','Questions','Tell us what you need','Ready to grow','Free newsletter'];
+    const order=['Websites, email, SMS','Platforms we work with','One growth system','Every customer deserves','How would you like to start','Results we can','Check your numbers','Built for businesses','Team training','About RetainLabs','A simple way to start','Free playbooks','Questions','Tell us what you need','Ready to grow','Free newsletter'];
     const list=order.map(t=>by(t)).map(x=>x.get(0));
     if(list.every(Boolean)&&new Set(list.map(e=>e.parent)).size===1){ const first=list[0]; $(first).before('<i id="homemark"></i>'); list.forEach(e=>$(e).remove()); let ref=$('#homemark'); list.forEach(e=>{ref.after(e); ref=$(e);}); $('#homemark').remove(); }
     $('#r').append('<!--home-v2-->');
     if(!(list.every(Boolean)&&new Set(list.map(e=>e.parent)).size===1)) console.log('home reorder skipped; missing:',order.filter((t,i)=>!list[i]),'parents:',new Set(list.filter(Boolean).map(e=>e.parent)).size);
   }
+
+  // ---- home v3: calmer layout
+  if(name==='Main'&&!$('#r').html().includes('<!--home-v3-->')){
+    const secs3=()=>$('#r section').toArray();
+    const by3=(t)=>$(secs3().find(s=>txt($,s).startsWith(t)));
+    by3('One growth system').html(growth);
+    by3('Every customer deserves').html(hello);
+    by3('Check your numbers').html(numbers);
+    by3('Built for businesses').html(builtFor);
+    // results: one case study, link to the rest
+    const res3=by3('Results we can');
+    const cards=res3.find('div[style*="flex-wrap:wrap;gap:16px"]').filter((_,d)=>$(d).children().length===2).first();
+    if(cards.length){ cards.children().last().remove(); cards.children().first().css('flex','1 1 100%'); }
+    res3.find('a[href="#quote"]').before('<a href="/our-work" style="font-weight:600;font-size:16px;color:#02292E;border-bottom:2px solid #AEDC31;padding-bottom:3px;margin-right:8px">See all case studies</a>');
+    // recent work lives on /our-work
+    $('#work').remove();
+    // faq: add five more
+    const items=$('#r button[aria-expanded]').filter((_,b)=>/\+$/.test(txt($,b))).map((_,b)=>$(b).parent().get(0)).get();
+    if(items.length){ const tpl=$(items[0]); let last=$(items[items.length-1]);
+      for(const [q,a] of faqExtra){ const c=tpl.clone(); const btn=c.find('button'); const sp=btn.find('span').clone(); btn.empty().text(q).append(sp); c.children('div').last().text(a); last.after(c); last=c; } }
+    $('#r').append('<!--home-v3-->');
+  }
+
+  // ---- sitewide v3
+  platforms($,name,txt); industry($,name,txt); 
+  { const rk=relatedFor(name); if(rk){ const sec=$('#r section').toArray().find(x=>/^Related\s*reading/.test(txt($,x))); if(sec) $(sec).replaceWith(relatedSection(rk)); } }
+  $('#r').find('div').filter((_,d)=>$(d).children().length===0&&/^Guide · Live$/.test(txt($,d))&&/Segmentation/.test(txt($,$(d).parent()))).each((_,d)=>$(d).text('Guide · Coming soon'));
+  wording($); guideCards($,txt);
 
   fs.writeFileSync(dir+f,$('#r').html());
 }
