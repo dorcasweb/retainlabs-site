@@ -11,10 +11,12 @@ export async function onRequestPost({ request, env }) {
   const reach = val('How should we reach you?', 'you@company.com');
   const phone = val('+234 ...');
   const message = val('A few lines about your business and goal');
+  const known = new Set(['Your name','Full name','Business name','Company','How should we reach you?','you@company.com','+234 ...','A few lines about your business and goal','']);
+  const extra = Object.entries(f).filter(([k, v]) => !known.has(k) && String(v || '').trim()).map(([k, v]) => `${k} ${String(v).trim()}`).join('; ');
   const email = [reach, val('you@company.com')].find((x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
   if (!name || (!email && !reach && !phone)) return json({ error: 'Please add your name and how to reach you.' }, 400);
   if (!env.MAILERLITE_API_KEY) return json({ error: 'The form is not connected yet. Please message us on WhatsApp.' }, 503);
-  const note = [`Interests: ${(b.interests || []).join(', ') || 'n/a'}`, `Contact: ${reach || phone}`, phone && `WhatsApp: ${phone}`, message && `Message: ${message}`].filter(Boolean).join(' | ').slice(0, 1000);
+  const note = [`Interests: ${(b.interests || []).join(', ') || 'n/a'}`, `Contact: ${reach || phone}`, phone && `WhatsApp: ${phone}`, message && `Message: ${message}`, extra && `Training: ${extra}`].filter(Boolean).join(' | ').slice(0, 1000);
   if (!email) return json({ error: 'Please include an email address so we can reply.' }, 400);
   const r = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',

@@ -1,13 +1,34 @@
 ---
-title: "The DTC Retention Playbook"
-subtitle: "The exact framework we use to build retention systems for 7- and 8-figure brands."
+title: "The repeat purchase playbook"
+subtitle: "When should you invite a customer back? Compare first-time buyers, choose a useful reminder and measure repeat orders."
 category: Guide
-order: 1
+order: 5
 date: 2026-12-24
-readMinutes: 24
-hero: /img/shop.jpg
-heroAlt: Shop owner serving a customer
+readMinutes: 6
+hero: /img/shop-1.jpg
+heroAlt: Customer opening an online order
 ---
+
+## When should you invite a customer back?
+
+Pick one product and group everyone who first bought it in the same month. Give everyone the same observation period. Count how many made another purchase within that period.
+
+If 24 of 120 first-time buyers returned within 60 days, the repeat purchase rate was 20%. Record the dates and sample size alongside that percentage.
+
+## Choose a useful reason to return
+
+For a refill, check when customers usually replenish. For a durable item, try a care guide or a relevant accessory. Select one idea and test it with eligible customers.
+
+Compare repeat purchases, unsubscribes and returns with a similar group that didn't receive the extra message. Treat small differences cautiously.
+
+[Discuss a retention plan](/services/retention-systems)
+
+
+---
+
+## Go deeper: the longer tutorial
+
+The original, longer version of this guide is below for anyone who wants the full build detail.
 
 Most ecommerce brands spend the majority of their marketing budget getting a stranger to buy once. Very few spend the same energy figuring out how to make that person buy a second time, a third time, a tenth time. That gap, between what brands spend acquiring customers and what they invest in keeping them, is where most of the untapped revenue in ecommerce actually lives.
 

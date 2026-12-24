@@ -1,37 +1,38 @@
 ---
 const areas = [
-  { key: 'Speed to reply', q: 'How quickly does a new enquiry get a first reply?', o: ['Same day, usually within an hour', 'Within a day or two', 'It depends, or it can get missed'],
-    leak: 'Slow first replies', why: 'Most people buy from whoever answers first. Every hour of silence gives a competitor time to reply.',
-    fix: 'Write a three-line first-reply template and agree who answers within one hour in working hours. Add an auto-reply that sets expectations outside those hours.' },
-  { key: 'Follow-up after silence', q: 'If an enquiry goes quiet, what happens next?', o: ['We follow up two or three times on a set schedule', 'Sometimes, if someone remembers', 'Nothing. We wait for them to come back'],
-    leak: 'No follow-up after silence', why: 'Many people who go quiet are still interested. They were busy, not gone.',
-    fix: 'Set three short follow-ups: day 2, day 5 and day 10. Each one has a single, clear next step.' },
-  { key: 'After the first sale', q: 'What happens after a customer pays for the first time?', o: ['A thank-you, a delivery update and a check-in', 'A thank-you message only', 'Nothing until they message us'],
-    leak: 'Silence after the first sale', why: 'The first two weeks decide whether a new customer buys again.',
-    fix: 'Send a thank-you within 24 hours, a how-to or care tip around day 3, and ask for feedback around day 7.' },
-  { key: 'Reorder and rebooking', q: 'How do customers know it is time to buy or book again?', o: ['We remind them at the right time', 'We post on social media and hope they see it', 'They have to remember on their own'],
-    leak: 'No reorder or rebooking reminders', why: 'Customers rarely forget you on purpose. They just get busy.',
-    fix: 'Work out how long customers usually wait between purchases, then send a friendly reminder shortly before that point.' },
-  { key: 'Win-back', q: 'Do you contact customers who have not bought in a while?', o: ['Yes, with a regular message', 'Occasionally, such as during promotions', 'No'],
-    leak: 'Past customers are left alone', why: 'Someone who has bought from you before is easier to win than a stranger.',
-    fix: 'List customers who have not bought in 60 to 90 days. Send a personal "we miss you" message with one simple question or offer.' },
-  { key: 'Customer records', q: 'Where do you keep customer details and notes?', o: ['One place, kept up to date', 'Spread across phones, chats and sheets', 'Mostly in someone\'s head'],
-    leak: 'Scattered customer records', why: 'You cannot follow up with people you cannot find.',
-    fix: 'Start one simple sheet: name, contact, last purchase, next step and who owns it. Move your most recent customers in first.' },
-  { key: 'Team habit', q: 'Does your team follow up in the same way every time?', o: ['Yes, there is a routine and someone owns it', 'Some people do, some do not', 'There is no set routine'],
-    leak: 'Follow-up depends on who is on shift', why: 'A good process beats good intentions. Without an owner, follow-up slips when work gets busy.',
-    fix: 'Name one owner and hold a ten-minute weekly review of open enquiries and quiet customers.' },
-  { key: 'Website capture', q: 'What happens when someone visits your website but does not buy or enquire?', o: ['We capture their contact and follow up', 'There is a contact form, but little else', 'Nothing. They leave'],
-    leak: 'Website visitors leave without a trace', why: 'Most visitors are not ready on the first visit. If you cannot reach them again, they are lost.',
-    fix: 'Add one clear sign-up or WhatsApp button with a reason to use it, such as a guide, a quote or a reminder.' },
+  { key: 'Reply time', q: 'How soon does someone reply?', o: ['Within our same-day target', 'Usually the next day', 'It varies or gets missed'],
+    leak: 'Slow or uneven first replies', why: 'Most people buy from whoever answers first, and an unanswered message is easy to forget.',
+    fix: 'Write a three-line first-reply template, agree who answers and set a same-day target in working hours.' },
+  { key: 'Where enquiries are recorded', q: 'Where do you record enquiries?', o: ['One shared list', 'Several places', 'Only in messages'],
+    leak: 'Enquiries are not recorded in one place', why: 'You cannot follow up on an enquiry nobody can find.',
+    fix: 'Start one shared list: name, contact, request, owner and next step. Move this week\'s enquiries in first.' },
+  { key: 'Ownership', q: 'Who owns the next step?', o: ['A named person', 'Whoever is free', 'Nobody is assigned'],
+    leak: 'No one owns the next step', why: 'When everyone could reply, it is easy for nobody to.',
+    fix: 'Name one owner for each open enquiry and write the owner next to it in your shared list.' },
+  { key: 'Quote follow-up', q: 'When do you revisit an unanswered quote?', o: ['On a set date', 'When we remember', 'Rarely'],
+    leak: 'Quotes go quiet with no follow-up date', why: 'Many people who go quiet are still interested. They were busy, not gone.',
+    fix: 'Give every open quote a next action and a date, for example a short follow-up on day 3 and day 7.' },
+  { key: 'Delivery or completion', q: 'How do you check delivery or completion?', o: ['A routine check-in', 'Occasionally', 'Only after a complaint'],
+    leak: 'Problems surface only after a complaint', why: 'A short check-in after delivery catches issues while they are still easy to fix.',
+    fix: 'Send one check-in message after delivery or completion and record the reply.' },
+  { key: 'Messaging preferences', q: 'How do you record messaging preferences?', o: ['A shared record', 'Individual notes', 'We don\'t track them'],
+    leak: 'Messaging preferences are not tracked', why: 'Messaging someone who asked you to stop damages trust and can break channel rules.',
+    fix: 'Add a column for preferred channel and opt-out status, and check it before every campaign.' },
+  { key: 'Stopping reminders', q: 'What stops an unnecessary reminder?', o: ['A status check', 'A manual review when possible', 'Nothing consistent'],
+    leak: 'Reminders can go to people who already acted', why: 'A reminder after a purchase or an opt-out feels careless.',
+    fix: 'Write a stop rule: before any reminder goes out, check the order status and opt-out list.' },
+  { key: 'Weekly review', q: 'How often do you review missed enquiries?', o: ['Weekly', 'Occasionally', 'Rarely'],
+    leak: 'Missed enquiries are never reviewed', why: 'Without a review, the same gaps repeat.',
+    fix: 'Hold a ten-minute weekly review of open enquiries, overdue tasks and records without an owner.' },
 ];
+
 ---
 <section id="quiz" style="max-width:860px;margin:0 auto;padding:24px 24px 56px;box-sizing:border-box;scroll-margin-top:90px">
   <div id="lc-card" style="background:#fff;border:1px solid #E3E9DC;border-radius:32px;padding:36px;box-shadow:0 24px 60px rgba(2,41,46,.07)">
     <div id="lc-intro" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
       <div style="background:#EAF5C9;color:#4F7A00;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600">Free tool · 3 minutes</div>
       <h2 style="margin:0;font-size:38px;line-height:1.08;letter-spacing:-0.03em">Take the Follow-Up Leak Check</h2>
-      <p style="margin:0;color:#4A6063;font-size:17px;line-height:1.6">Eight quick questions about how you follow up with enquiries and customers. You get a score and your biggest leak straight away, with no sign-up.</p>
+      <p style="margin:0;color:#4A6063;font-size:17px;line-height:1.6">Think about your last ten enquiries. In three minutes, you\'ll see which part of your follow-up process needs attention. You can see your results without signing up.</p>
       <button type="button" id="lc-start" class="btn" style="background:#02292E;color:#fff;border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:16px;cursor:pointer">Start the check</button>
     </div>
     <div id="lc-q" hidden>
@@ -66,7 +67,7 @@ const areas = [
   }
   function scoreOf() {
     var total = ans.reduce(function (s, v) { return s + v; }, 0);
-    var order = areas.map(function (a, k) { return { k: k, s: ans[k] }; }).sort(function (x, y) { return x.s - y.s || x.k - y.k; });
+    var order = areas.map(function (a, k) { return { k: k, s: ans[k] }; }).sort(function (x, y) { var pr=function(k){return k===5?0:k===6?1:2+k}; return x.s - y.s || pr(x.k) - pr(y.k); });
     return { pct: Math.round(total / 16 * 100), order: order };
   }
   function bars() {
@@ -75,7 +76,7 @@ const areas = [
       return '<div style="display:flex;align-items:center;gap:12px;font-size:14px"><span style="flex:0 0 170px;font-weight:600">' + esc(a.key) + '</span><div style="flex:1;height:10px;border-radius:99px;background:#E3E9DC"><div style="height:100%;width:' + Math.max(w, 6) + '%;border-radius:99px;background:' + c + '"></div></div><span style="flex:0 0 70px;text-align:right;color:#4A6063">' + (ans[k] === 2 ? 'Strong' : ans[k] === 1 ? 'Partly' : 'Leak') + '</span></div>';
     }).join('');
   }
-  function verdict(p) { return p >= 75 ? 'A strong base with a few gaps' : p >= 40 ? 'Some leaks worth fixing' : 'Customers are slipping away'; }
+  function verdict(p) { var sc=Math.round(p*16/100); return sc >= 12 ? 'Review exceptions and check whether anyone received an unnecessary reminder.' : sc >= 6 ? 'Give every open quote a next action and a date.' : 'Create one shared list and name an owner for each enquiry.'; }
   function result() {
     var r = scoreOf(), top = areas[r.order[0].k], leaks = r.order.filter(function (o) { return o.s < 2; });
     var h = '<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-bottom:24px"><div style="flex:0 0 auto;width:140px;height:140px;border-radius:50%;background:conic-gradient(#AEDC31 ' + r.pct + '%,#E3E9DC 0);display:flex;align-items:center;justify-content:center"><div style="width:108px;height:108px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:36px;font-weight:700;letter-spacing:-0.03em">' + r.pct + '%</span><span style="font-size:12px;color:#4A6063">follow-up score</span></div></div><div style="flex:1 1 280px"><h2 style="margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-0.03em">' + verdict(r.pct) + '</h2><p style="margin:0;color:#4A6063;font-size:16px;line-height:1.55">This is a guide, not an audit. It shows where to look first.</p></div></div>';
