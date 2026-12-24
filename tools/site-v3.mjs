@@ -111,3 +111,13 @@ export function guideCards($,txt){
     else if(/Segmentation/.test(t)){ $(e).text('Coming soon'); if(card.get(0).tagName==='a'){ const st=card.attr('style')||''; card.replaceWith(`<div style="${st}">${card.html()}</div>`); } }
   });
 }
+
+export function chrome($,txt){
+  $('#r a').each((_,a)=>{ const st=$(a).attr('style')||''; if(/padding:12px 14px 12px 22px/.test(st)&&/^Get a Free Quote$/.test(txt($,a))) $(a).contents().first().replaceWith('Book a Free Consultation'); });
+  $('#r *').filter((_,e)=>$(e).children().length===0).each((_,e)=>{ const t=txt($,e);
+    if(t==='Websites, marketing and automation that grow African businesses through conversations.') $(e).text('Better systems. Smarter teams. Growing businesses.');
+    if(t==='Team Training') $(e).text('Corporate Training'); });
+  $('#r a[href="/services/14-day-reset"]').filter((_,a)=>txt($,a)==='14-Day Reset').each((_,a)=>{
+    if($(a).next().length&&/visibility/i.test(txt($,$(a).next()))) return;
+    const c1=$(a).clone().attr('href','/services/online-visibility-pack').text('Online Visibility & SEO'); const c2=$(a).clone().attr('href','/services/marketing-ai-automation').text('CRM, AI & Automation'); $(a).after(c2).after(c1); });
+}

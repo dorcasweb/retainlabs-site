@@ -1,5 +1,14 @@
 ---
+//@hand
 import Base from '../layouts/Base.astro';
-import html from '../fragments/Industries.html?raw';
+import tpl from '../fragments/_post.html?raw';
+import * as V4 from '../../tools/home-v4.mjs';
+import { shell, hero, ctaBand, btn, em } from '../../tools/page-kit.mjs';
+const { top, tail } = shell(tpl);
+const body = hero('<a href="/">Home</a> · Industries', `Different industries. Different challenges. ${em('Solutions that fit.')}`, 'Every industry operates differently. We take the time to understand your processes, customers and priorities before recommending a solution.', btn('Discuss Your Industry With Us', '/contact#quote')) + V4.industries + ctaBand('Let us look at your situation together.', 'Tell us about your organisation and we will suggest the first improvements worth making.');
 ---
-<Base title="Industries | RetainLabs" description="Who we work with." path="/industries"><Fragment set:html={html} /></Base>
+<Base title="Industries | RetainLabs" description="Digital growth, automation and training for banks, hospitals, schools, retailers, hospitality, real estate, professional services, SMEs and nonprofits." path="/industries">
+  <Fragment set:html={top} />
+  <Fragment set:html={body} />
+  <Fragment set:html={tail} />
+</Base>

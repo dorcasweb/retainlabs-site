@@ -1,5 +1,14 @@
 ---
+//@hand
 import Base from '../layouts/Base.astro';
-import html from '../fragments/Services.html?raw';
+import tpl from '../fragments/_post.html?raw';
+import * as V4 from '../../tools/home-v4.mjs';
+import { shell, hero, ctaBand, btn, em } from '../../tools/page-kit.mjs';
+const { top, tail } = shell(tpl);
+const body = hero('<a href="/">Home</a> · Services', `Everything your business needs to ${em('grow and run smarter.')}`, 'Websites, online visibility, customer communication, CRM, AI automation and team training, planned and delivered as one connected system.', btn('Book a Free Consultation', '/contact#quote') + btn('Train My Team', '/team-training', false)) + V4.services + V4.packages + V4.how + ctaBand('Not sure which service you need?', 'Tell us about your business and we will recommend the first step. Or take the free 3-minute Follow-Up Leak Check.', 'Book a Free Consultation');
 ---
-<Base title="Services | RetainLabs" description="Retention systems, website design and fixes, email and lifecycle setup, and marketing automation for African businesses." path="/services"><Fragment set:html={html} /></Base>
+<Base title="Services | RetainLabs" description="Website development, online visibility and SEO, email marketing and retention, CRM, AI automation and corporate training for African businesses." path="/services">
+  <Fragment set:html={top} />
+  <Fragment set:html={body} />
+  <Fragment set:html={tail} />
+</Base>
