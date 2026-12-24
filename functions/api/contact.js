@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.MAILERLITE_API_KEY}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ email, groups: env.MAILERLITE_LEADS_GROUP_ID ? [env.MAILERLITE_LEADS_GROUP_ID] : [], fields: { name, company, phone, source: 'quote-form', notes: note } }),
+    body: JSON.stringify({ email, groups: env.MAILERLITE_LEADS_GROUP_ID ? [env.MAILERLITE_LEADS_GROUP_ID] : [], fields: { name, company, phone, lead_source: 'quote-form', notes: note } }),
   });
   if (!r.ok) return json({ error: 'Could not send right now. Please message us on WhatsApp.' }, 502);
   return json({ ok: true });

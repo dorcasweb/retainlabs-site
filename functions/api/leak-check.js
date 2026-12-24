@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.MAILERLITE_API_KEY}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ email, groups, fields: { source: 'leak-check', leak_score: String(Number(b.score) || 0), top_leak: String(b.topLeak || '').slice(0, 100) } }),
+    body: JSON.stringify({ email, groups, fields: { lead_source: 'leak-check', leak_score: String(Number(b.score) || 0), top_leak: String(b.topLeak || '').slice(0, 100) } }),
   });
   if (!r.ok) return json({ error: 'Could not save right now.' }, 502);
   return json({ ok: true });

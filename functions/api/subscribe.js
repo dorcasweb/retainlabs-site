@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.MAILERLITE_API_KEY}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ email, groups: env.MAILERLITE_NEWSLETTER_GROUP_ID ? [env.MAILERLITE_NEWSLETTER_GROUP_ID] : [], fields: { source: String(body.page || '/').slice(0, 100) } }),
+    body: JSON.stringify({ email, groups: env.MAILERLITE_NEWSLETTER_GROUP_ID ? [env.MAILERLITE_NEWSLETTER_GROUP_ID] : [], fields: { lead_source: String(body.page || '/').slice(0, 100) } }),
   });
   if (!r.ok && r.status !== 422) return json({ error: 'Could not subscribe right now. Please try again.' }, 502);
   return json({ ok: true });
