@@ -54,3 +54,19 @@ input:focus,textarea:focus{outline:2px solid #AEDC31;outline-offset:1px}
  div:has(>#mainnav)>a.btn{padding:12px 18px!important;font-size:14px!important;white-space:nowrap}
  div:has(>#mainnav)>a.btn span{display:none!important}
 }
+
+/* solid sticky header bar */
+div:has(>#mainnav){top:0!important;padding-top:10px!important;padding-bottom:10px!important}
+div:has(>#mainnav)::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:rgba(248,250,244,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #E3E9DC}
+/* dropdown: hover bridge so the menu stays open while the pointer moves to it */
+.dd-panel::before{content:'';position:absolute;left:0;right:0;top:-18px;height:18px}
+@media (min-width:1181px){.dd:nth-last-of-type(-n+3) .dd-panel{left:auto!important;right:0}}
+/* motion */
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(2,41,46,.35)}70%{box-shadow:0 0 0 14px rgba(2,41,46,0)}100%{box-shadow:0 0 0 0 rgba(2,41,46,0)}}
+.pulse{animation:pulse 2.4s infinite}
+.js .stg{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .stg.in{opacity:1;transform:none}
+.js .stg.in:nth-child(2){transition-delay:.12s}
+#wkrow::-webkit-scrollbar{height:8px}#wkrow::-webkit-scrollbar-thumb{background:#D5DECB;border-radius:8px}
+.wk[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.js .stg{opacity:1;transform:none}.pulse{animation:none}}

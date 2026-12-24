@@ -2,12 +2,14 @@
 // Run after `node tools/build.mjs` (npm run regen does both).
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
+import {channelCards,workSection,resultsBody,playbooksSection,faqKeep,newsletterCopy} from './home-sections.mjs';
 const dir='src/fragments/';
 const files=fs.readdirSync(dir).filter(f=>f.endsWith('.html'));
 const txt=($,e)=>$(e).text().replace(/\s+/g,' ').trim();
 let n=0;
 for(const f of files){
   let html=fs.readFileSync(dir+f,'utf8');
+  html=html.replace(/Klaviyo, Mailchimp and HubSpot/g,'Klaviyo, Mailchimp, HubSpot, ActiveCampaign, Omnisend, Brevo, MailerLite, GoHighLevel, Keap and more');
   const $=cheerio.load(`<div id="r">${html}</div>`,{xml:false},false);
   const name=f.replace('.html','');
   // 1. in-page anchors that did not exist in the design
@@ -31,6 +33,62 @@ for(const f of files){
         let inner=$a.html().replace(/Read the guide →/g,'Coming soon').replace(/(\d+ min read)/g,'Coming soon');
         $a.replaceWith(`<div style="${$a.attr('style')||''}">${inner}</div>`); n++; } });
   }
+
+  // ---- home page rework (see tools/home-sections.mjs)
+  if(name==='Main'&&!html.includes('<!--home-v2-->')){
+    const secs=()=>$('#r section').toArray();
+    const by=(t)=>$(secs().find(s=>txt($,s).startsWith(t)));
+    const hero=by('Websites, email, SMS');
+    // hero copy
+    $('#r p').each((_,p)=>{ if(txt($,p).startsWith('RetainLabs is an all-in-one growth studio')) $(p).text('Stop losing customers after the first message. We build the website, WhatsApp, email, SMS, CRM and AI automation that turns inquiries into orders and one-time buyers into repeat customers.'); });
+    // platforms: broader list
+    const plat=by('Platforms we work with');
+    const names=['Klaviyo','HubSpot','Mailchimp','ActiveCampaign','Omnisend','Brevo','ConvertKit','Drip','MailerLite','GoHighLevel','Keap','Kajabi','WhatsApp Business','Shopify','WooCommerce','WordPress'];
+    const pill=n=>`<span style="white-space:nowrap;background:#fff;border:1px solid #E3E9DC;border-radius:999px;padding:12px 26px;font-weight:600;font-size:16px;color:#2F4A4E">${n}</span>`;
+    plat.find('.mq').html(names.map(pill).join('')+names.map(pill).join(''));
+    // channels
+    const ch=by('One growth system');
+    ch.find('div[style*="grid-template-columns"]').first().append(channelCards);
+    ch.find('p').first().text('Your website, WhatsApp, email, SMS, CRM and AI automation work together, so customers hear from you at the right moment.');
+    // start paths
+    let startH=by('How would you like to start');
+    startH.html(startH.html().replace('Grow with one connected system','Win customers and keep them').replace('We build your website, email, SMS, CRM and automation together, so inquiries become orders and past buyers come back.','We build your website, WhatsApp, email, SMS, CRM and AI automation as one system, so inquiries become orders and past buyers come back.').replace('See our services','Build my system').replace('Train your staff to follow up well','Train your team to follow up well').replace('See team training','Train my team'));
+    // results
+    const res=by('Results we can');
+    const kids=res.children().toArray();
+    $(kids[0]).after('<p style="margin:-12px 0 22px;font-size:17px;line-height:1.6;color:#4A6063;max-width:620px">Real numbers from real client work. Yours could be next.</p>');
+    $(kids[1]).replaceWith(resultsBody);
+    // work
+    const work=by('Recent work'); work.replaceWith(workSection);
+    // offer: no price on the home page
+    const off=by('Featured offer');
+    off.html(off.html().replace(/<div style="font-size:15px;color:#2F4A4E">Price<div[^>]*>From ₦450,000<\/div><\/div>/,'<div style="font-size:15px;color:#2F4A4E;max-width:240px;line-height:1.45">Fixed scope, agreed before we start. Free quote in one working day.</div>').replace('Featured offer','A simple way to start').replace('Start a 14-Day Reset','Get my 14-Day Reset quote'));
+    // training photo
+    $('#training img').each((_,i)=>{ if(($(i).attr('src')||'').includes('/img/training.jpg')) $(i).attr({src:'/img/training-1.jpg',alt:'Dorcas Oni leading a team training session'}).css('object-position','50% 28%'); });
+    // quote box copy
+    $('#r p').each((_,p)=>{ if(/Tick what applies/.test(txt($,p))) $(p).html('Tick what applies and we will send your free quote within one working day. Prefer a chat? <a href="https://wa.me/2347031569653" target="_blank" rel="noopener" style="color:#4F7A00;font-weight:600;text-decoration:underline">Message us on WhatsApp</a>.'); });
+    // training: photo goes to the top of the right column
+    const tr=$('#training'); const imgBox=tr.find('img').first().closest('div[style*="margin-top:8px"]');
+    if(imgBox.length){ const rc=tr.find('div[style*="flex:1 1 380px"]').first(); imgBox.find('div').first().css('height','300px'); imgBox.css('margin-top','0'); imgBox.remove(); rc.prepend(imgBox); }
+    // playbooks
+    by('Ideas to grow on').replaceWith(playbooksSection);
+    // faq: keep two
+    $('#r button').each((_,b)=>{ const q=txt($,b).replace(/\s*\+$/,''); if(/\+$/.test(txt($,b))&&!faqKeep.includes(q)&&$(b).nextAll('div').length) $(b).parent().remove(); });
+    // newsletter
+    const nl=by('Newsletter');
+    nl.find('span').first().text(newsletterCopy.badge);
+    nl.find('h2').first().html(newsletterCopy.h);
+    nl.find('p').first().text(newsletterCopy.p);
+    nl.find('a[data-nl]').text(newsletterCopy.btn);
+    nl.find('div').filter((_,d)=>/^Free\./.test(txt($,d))&&$(d).children().length===0).first().text(newsletterCopy.fine);
+    // reorder sections: explain first, then prove, then offer
+    const order=['Websites, email, SMS','Platforms we work with','One growth system','Every customer deserves','How would you like to start','Results we can','Recent work','Check your numbers','Built for businesses','Team training','About RetainLabs','A simple way to start','Free playbooks','Questions','Tell us what you need','Ready to grow','Free newsletter'];
+    const list=order.map(t=>by(t)).map(x=>x.get(0));
+    if(list.every(Boolean)&&new Set(list.map(e=>e.parent)).size===1){ const first=list[0]; $(first).before('<i id="homemark"></i>'); list.forEach(e=>$(e).remove()); let ref=$('#homemark'); list.forEach(e=>{ref.after(e); ref=$(e);}); $('#homemark').remove(); }
+    $('#r').append('<!--home-v2-->');
+    if(!(list.every(Boolean)&&new Set(list.map(e=>e.parent)).size===1)) console.log('home reorder skipped; missing:',order.filter((t,i)=>!list[i]),'parents:',new Set(list.filter(Boolean).map(e=>e.parent)).size);
+  }
+
   fs.writeFileSync(dir+f,$('#r').html());
 }
 console.log('fixes applied:',n);
