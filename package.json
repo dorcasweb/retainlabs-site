@@ -1,0 +1,1 @@
+{"name":"retainlabs-site","private":true,"type":"module","version":"1.0.0","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","regen":"node tools/build.mjs"},"dependencies":{"astro":"^7.5.3"},"devDependencies":{"cheerio":"^1.0.0"}}

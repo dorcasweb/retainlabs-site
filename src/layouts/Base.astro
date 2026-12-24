@@ -1,0 +1,28 @@
+---
+const { title, description, path = '/' } = Astro.props;
+const site = 'https://getretainlabs.com';
+const url = site + (path === '/' ? '' : path);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:type" content="website"><meta property="og:url" content={url}>
+<meta property="og:image" content={site + '/img/founder-portrait.jpg'}>
+<meta name="theme-color" content="#02292E">
+<link rel="icon" type="image/png" href="/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+{path === '/404' && <meta name="robots" content="noindex">}
+</head>
+<body style="margin:0;background:#F8FAF4;font-family:Inter,system-ui,sans-serif;color:#02292E">
+<slot />
+<script is:inline src="/site.js" defer></script>
+</body>
+</html>

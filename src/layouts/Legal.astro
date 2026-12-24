@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import top from '../fragments/_shell_top.html?raw';
+import bottom from '../fragments/_shell_bottom.html?raw';
+const { title, updated, path } = Astro.props;
+---
+<Base title={`${title} | RetainLabs`} description={`${title} for RetainLabs.`} path={path}>
+  <Fragment set:html={top} />
+  <main style="max-width:820px;margin:0 auto;padding:56px 24px 72px;box-sizing:border-box">
+    <h1 style="margin:0 0 8px;font-size:48px;line-height:1.05;letter-spacing:-0.03em">{title}</h1>
+    <p style="margin:0 0 32px;color:#4A6063">Last updated: {updated}</p>
+    <div class="prose"><slot /></div>
+  </main>
+  <Fragment set:html={bottom} />
+</Base>
