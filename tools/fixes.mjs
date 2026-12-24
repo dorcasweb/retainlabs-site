@@ -2,9 +2,8 @@
 // Run after `node tools/build.mjs` (npm run regen does both).
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
-import {relatedFor,relatedSection,platforms,industry,wording,guideCards,chrome,v5pages} from './site-v3.mjs';
+import {relatedFor,relatedSection,platforms,industry,wording,guideCards,chrome} from './site-v3.mjs';
 import * as V4 from './home-v4.mjs';
-import * as V5 from './home-v5.mjs';
 import {growth,hello,numbers,builtFor,faqExtra} from './home-v3.mjs';
 import {channelCards,workSection,resultsBody,playbooksSection,faqKeep,newsletterCopy} from './home-sections.mjs';
 const dir='src/fragments/';
@@ -119,57 +118,57 @@ for(const f of files){
   }
 
   // ---- home v4: repositioned (digital growth, automation and training)
-  if(name==='Main'&&!$('#r').html().includes('<!--home-v5-->')){
+  if(name==='Main'&&!$('#r').html().includes('<!--home-v4-->')){
     const secs4=()=>$('#r section').toArray();
     const by4=(t)=>$(secs4().find(s=>txt($,s).startsWith(t)));
     const hs=by4('Websites, email, SMS');
     const dot='<span style="width:8px;height:8px;border-radius:50%;background:#4F7A00"></span>';
-    hs.find('.r1').html(dot+V5.hero.eyebrow);
-    hs.find('h1').html(V5.hero.h1).css('font-size','68px');
-    hs.find('p.r3').text(V5.hero.p);
+    hs.find('.r1').html(dot+V4.hero.eyebrow);
+    hs.find('h1').html(V4.hero.h1).css('font-size','64px');
+    hs.find('p.r3').text(V4.hero.p);
     const bt=hs.find('.r4 a');
-    bt.eq(0).attr('href','/services').contents().first().replaceWith('Explore our services');
-    bt.eq(1).attr('href','/team-training').contents().first().replaceWith('Train my team');
-    hs.find('.fl2,.fl3').remove();
-    hs.find('div.r4').filter((_,d)=>/Not ready to talk/.test(txt($,d))).remove();
-    hs.find('p.r4').last().html(V5.hero.trust);
+    bt.eq(0).attr('href','/services').contents().first().replaceWith('Explore Our Services');
+    bt.eq(1).attr('href','/team-training').contents().first().replaceWith('Train My Team');
+    hs.find('p.r4').last().html(V4.hero.trust);
+    const plat=by4('Platforms we work with');
+    plat.find('*').filter((_,e)=>$(e).children().length===0&&/^Platforms we work with$/.test(txt($,e))).text('Powered by tools your business already knows and trusts');
+    const names=['Google Business Profile','HubSpot','Klaviyo','Shopify','WordPress','WhatsApp Business','Mailchimp','ActiveCampaign','Brevo','WooCommerce','GoHighLevel','MailerLite','Omnisend','ConvertKit'];
+    const pill=n=>`<span style="white-space:nowrap;background:#fff;border:1px solid #E3E9DC;border-radius:999px;padding:12px 26px;font-weight:600;font-size:16px;color:#2F4A4E">${n}</span>`;
+    plat.find('.mq').html(names.map(pill).join('')+names.map(pill).join(''));
+    const res=by4('Results we can');
+    res.find('h2').first().html('Good work should produce <em style="font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00">measurable results.</em>');
+    res.find('p').first().text('Real numbers from real client work, measured against what matters to the business.');
+    const abImgs=['/img/founder-portrait.jpg','/img/training-2.jpg','/img/founder-desk.jpg'];
     const faqS=by4('Questions, answered');
     const faqItems=faqS.find('button[aria-expanded]').map((_,b)=>$(b).parent().get(0)).get();
-    if(faqItems.length){ const tpl=$(faqItems[0]); faqItems.forEach(x=>$(x).remove()); const host=faqS.find('div[style*="flex-direction:column;gap:10px"]').first(); for(const [q,a] of V5.faqs){ const c=tpl.clone(); c.find('button').contents().first().replaceWith(q); c.find('button').next().text(a); host.append(c); } }
-    faqS.find('h2').first().html('Before we get '+'<em style="font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00">started</em>');
+    if(faqItems.length){ const tpl=$(faqItems[0]); faqItems.forEach(x=>$(x).remove()); const host=faqS.find('div[style*="flex-direction:column;gap:10px"]').first(); for(const [q,a] of V4.faqs){ const c=tpl.clone(); const btn=c.find('button'); const sp=btn.find('span').clone(); btn.empty().text(q).append(sp); c.children('div').last().text(a); host.append(c); } }
+    faqS.find('h2').first().html('Questions you <em style="font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00">may have.</em>');
     const quote=by4('Tell us what you need');
-    quote.find('h2').first().html(V5.formCopy.h);
-    quote.find('h2').first().next('p').html(V5.formCopy.p);
-    const chipHost=quote.find('button[type=button]').first().parent();
-    const firstChip=chipHost.find('button[type=button]').first();
-    const chipsEl=chipHost.find('button[type=button]').toArray();
-    V5.chips.forEach((t,i)=>{ if(chipsEl[i]) $(chipsEl[i]).text(t); else { const c=firstChip.clone(); c.text(t); chipHost.append(c); } });
-    quote.find('label').each((_,l)=>{ if(txt($,l)==='Business') $(l).text('Organisation'); });
-    quote.find('input[placeholder="Business name"]').attr('placeholder','Business name');
-    quote.find('#fw').attr('placeholder','How should we reach you?');
-    const lastInputWrap=quote.find('#fw').parent();
-    if(!quote.find('textarea').length){ const ta=lastInputWrap.clone(); ta.find('label').attr('for','fm').text('What\'s happening now, and what would you like to change?'); const inp=ta.find('input'); const st=inp.attr('style')||''; inp.replaceWith(`<textarea id="fm" rows="3" placeholder="A few lines about your business and goal" style="${st};height:auto;min-height:88px;padding-top:14px;resize:vertical;font-family:inherit"></textarea>`); lastInputWrap.after(ta); }
-    quote.find('a[data-submit]').contents().first().replaceWith('Send my enquiry');
+    const chipT=['Website design','Online visibility and SEO','Email and customer retention','CRM and AI automation','Corporate training','Not sure yet'];
+    quote.find('button[type=button]').each((i,b)=>{ if(chipT[i]) $(b).text(chipT[i]); });
+    const cta=by4('Ready to grow');
+    cta.find('h2').html(V4.cta.h);
+    cta.find('h2').after(`<p style="margin:0;max-width:620px;font-size:18px;line-height:1.6;color:#C9D6D3">${V4.cta.p}</p>`);
     const nl=by4('Free newsletter');
-    nl.find('h2').first().text('The Follow-Up Brief');
-    nl.find('p').first().text('One practical idea at a time for improving your website, organising customer conversations or helping your team use technology.');
+    nl.find('h2').first().text('Smarter ways to grow your business, delivered to your inbox.');
+    nl.find('p').first().text('The Follow-Up Brief: practical insights on digital marketing, business automation, AI, customer retention and workplace productivity.');
     nl.find('a[data-nl]').text('Subscribe');
     const mk=h=>$(h).get(0);
-    const keep=[hs.get(0),mk(V5.choose),mk(V5.proof),mk(V5.industries),faqS.get(0),quote.get(0),nl.get(0)];
+    const keep=[hs.get(0),plat.get(0),mk(V4.ways),mk(V4.problems),mk(V4.services),mk(V4.solutions),mk(V4.industries),mk(V4.training),mk(V4.packages),res.get(0),mk(V4.about(abImgs)),mk(V4.resources),faqS.get(0),quote.get(0),cta.get(0),nl.get(0)];
     if(keep.every(Boolean)){
       const first=secs4()[0]; $(first).before('<i id="homemark"></i>');
       secs4().forEach(e=>{ if(!keep.includes(e)) $(e).remove(); });
       keep.forEach(e=>{ if(e.parent) $(e).remove(); });
       let ref=$('#homemark'); keep.forEach(e=>{ ref.after(e); ref=$(e); }); $('#homemark').remove();
-      $('#r').append('<!--home-v5-->');
-    } else console.log('home v5 skipped');
+      $('#r').append('<!--home-v4-->');
+    } else console.log('home v4 skipped');
   }
 
   // ---- sitewide v3
   platforms($,name,txt); industry($,name,txt); 
   { const rk=relatedFor(name); if(rk){ const sec=$('#r section').toArray().find(x=>/^Related\s*reading/.test(txt($,x))); if(sec) $(sec).replaceWith(relatedSection(rk)); } }
   $('#r').find('div').filter((_,d)=>$(d).children().length===0&&/^Guide · Live$/.test(txt($,d))&&/Segmentation/.test(txt($,$(d).parent()))).each((_,d)=>$(d).text('Guide · Coming soon'));
-  wording($); guideCards($,txt); chrome($,txt); v5pages($,name,txt);
+  wording($); guideCards($,txt); chrome($,txt);
 
   fs.writeFileSync(dir+f,$('#r').html());
 }

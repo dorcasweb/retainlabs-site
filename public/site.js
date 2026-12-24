@@ -13,10 +13,8 @@ $$('[data-faq]').forEach(function(f){var q=$('.faq-q',f),a=$('.faq-a',f);if(!q||
 (function(){var btns=$$('button').filter(function(b){return /\+$/.test(b.textContent.trim())&&!b.closest('[data-faq]')&&b.nextElementSibling&&b.nextElementSibling.tagName==='DIV'});
  function paint(b,open){var ic=b.lastElementChild;b.setAttribute('aria-expanded',String(open));if(ic&&ic.tagName==='SPAN'){ic.style.background=open?'#02292E':'#F1F5EA';ic.style.color=open?'#fff':'#02292E';ic.style.transform=open?'rotate(45deg)':'none';ic.style.transition='transform .2s'}}
  btns.forEach(function(b,i){var a=b.nextElementSibling;a.hidden=i!==0;paint(b,i===0);b.addEventListener('click',function(){var o=a.hidden;btns.forEach(function(x){x.nextElementSibling.hidden=true;paint(x,false)});if(o){a.hidden=false;paint(b,true)}})})})();
-// ---- home tabs
-$$('[data-tabs]').forEach(function(w){var tabs=$$('[data-tab]',w),panels=$$('[data-panel]',w);tabs.forEach(function(t){t.addEventListener('click',function(){var i=t.getAttribute('data-tab');tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.style.background=on?'#02292E':'#fff';x.style.color=on?'#fff':'#02292E'});panels.forEach(function(p){var on=p.getAttribute('data-panel')===i;p.hidden=!on;p.style.display=on?'flex':'none'})})})});
 // ---- chips on quote form
-var chosen={};$$('#quote button[type=button]').forEach(function(b){b.addEventListener('click',function(){var k=b.textContent.trim();chosen[k]=!chosen[k];b.style.background=chosen[k]?'#02292E':'#fff';b.style.color=chosen[k]?'#fff':'#02292E';var tr=document.getElementById('tr-fields');if(tr){var on=!!chosen['Corporate training'];tr.hidden=!on;tr.style.display=on?'flex':'none'}})});
+var chosen={};$$('#quote button[type=button]').forEach(function(b){b.addEventListener('click',function(){var k=b.textContent.trim();chosen[k]=!chosen[k];b.style.background=chosen[k]?'#02292E':'#fff';b.style.color=chosen[k]?'#fff':'#02292E'})});
 // ---- forms
 function post(url,data,btn,msgHost,ok){var old=btn.innerHTML;btn.style.pointerEvents='none';btn.style.opacity='.7';
  var m=msgHost.querySelector('.form-msg');if(!m){m=document.createElement('div');m.className='form-msg';msgHost.appendChild(m)}m.textContent='Sending…';m.style.color='#4A6063';
@@ -34,7 +32,7 @@ $$('[data-submit]').forEach(function(a){a.addEventListener('click',function(e){e
  var hasEmail=vals.some(function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)});
  if(!hasEmail){var txt='Hi RetainLabs, I would like a quote.'+(d.interests.length?' I need help with: '+d.interests.join(', ')+'.':'')+' '+vals.filter(Boolean).join(' / ');
   window.open('https://wa.me/2347031569653?text='+encodeURIComponent(txt),'_blank','noopener');return}
- post('/api/contact',d,a,a.parentElement,'Thank you. We have received your request and will reply using the details you gave.')})});
+ post('/api/contact',d,a,a.parentElement,'Thank you. We will reply within one working day.')})});
 // ---- calculator (Free Tools)
 var calc=$$('input').filter(function(i){return /e\.g\. (400|25,000|15)/.test(i.placeholder)});
 if(calc.length===3){var out=$$('span').filter(function(s){return /^₦0$/.test(s.textContent.trim())})[0];

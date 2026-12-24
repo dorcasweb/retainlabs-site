@@ -113,67 +113,11 @@ export function guideCards($,txt){
 }
 
 export function chrome($,txt){
-  $('#r a').each((_,a)=>{ const st=$(a).attr('style')||''; if(/padding:12px 14px 12px 22px/.test(st)&&/^Get a Free Quote$/.test(txt($,a))) { $(a).contents().first().replaceWith('Discuss a project'); $(a).attr('href','/contact'); } });
-  $('#r a').filter((_,a)=>/^Free toolWhere are you losing/.test(txt($,a))).remove();
+  $('#r a').each((_,a)=>{ const st=$(a).attr('style')||''; if(/padding:12px 14px 12px 22px/.test(st)&&/^Get a Free Quote$/.test(txt($,a))) $(a).contents().first().replaceWith('Book a Free Consultation'); });
   $('#r *').filter((_,e)=>$(e).children().length===0).each((_,e)=>{ const t=txt($,e);
     if(t==='Websites, marketing and automation that grow African businesses through conversations.') $(e).text('Better systems. Smarter teams. Growing businesses.');
     if(t==='Team Training') $(e).text('Corporate Training'); });
   $('#r a[href="/services/14-day-reset"]').filter((_,a)=>txt($,a)==='14-Day Reset').each((_,a)=>{
     if($(a).next().length&&/visibility/i.test(txt($,$(a).next()))) return;
     const c1=$(a).clone().attr('href','/services/online-visibility-pack').text('Online Visibility & SEO'); const c2=$(a).clone().attr('href','/services/marketing-ai-automation').text('CRM, AI & Automation'); $(a).after(c2).after(c1); });
-}
-
-// ---- v5: final website copy (contact form, footer, free tools, our work)
-const EMS='font-family:\'Instrument Serif\',Georgia,serif;font-weight:400;font-size:1.12em;color:#4F7A00';
-export function trainingFields($,root,style){
-  if(root.find('#tr-fields').length) return;
-  const ph=['Who will attend?','Approximate group size','Topic','Preferred dates','Online, on-site or undecided?','Town or city for on-site delivery'];
-  const html=`<div id="tr-fields" hidden style="display:none;flex-direction:column;gap:12px"><div style="font-weight:700;font-size:15px">Planning a workshop?</div><div style="display:flex;flex-wrap:wrap;gap:12px">${ph.map(p=>`<input placeholder="${p}" style="${style};flex:1 1 220px">`).join('')}</div></div>`;
-  return html;
-}
-export function v5pages($,name,txt){
-  if(name==='Contact'){
-    const q=$('#quote');
-    q.find('h1').html(`What would you like to <em style="${EMS}">improve?</em>`);
-    q.find('h1').next('p').text('Tell us what you’re trying to achieve, even if you don’t know which service to choose. We’ll review your request and suggest the next step.');
-    q.find('label').each((_,l)=>{ const t=txt($,l); if(/^Business name/.test(t)) $(l).contents().first().replaceWith('Organisation'); if(/^Email/.test(t)&&!/WhatsApp/.test(t)) $(l).contents().first().replaceWith('Email'); if(/^What would you like to improve/.test(t)) $(l).contents().first().replaceWith('What’s happening now, and what would you like to change?'); });
-    q.find('div').filter((_,d)=>txt($,d)==='What do you need?'&&$(d).children().length===0).text('What do you need? Select all that apply.');
-    const chipHost=q.find('span').filter((_,s)=>/^Retention system$/.test(txt($,s))).parent();
-    const sp=chipHost.children().first(); const st=sp.attr('style')||'';
-    const labs=['Website','Online visibility','Email & retention','WhatsApp & SMS','CRM','AI & automation','Consulting','Corporate training','I’m unsure'];
-    chipHost.empty(); labs.forEach(l=>chipHost.append(`<button type="button" style="${st};cursor:pointer;font-family:inherit">${l}</button>`));
-    const inp=q.find('input').first(); const istyle=inp.attr('style')||'';
-    const tf=trainingFields($,q,istyle); if(tf) chipHost.parent().after(tf);
-    q.find('a[data-submit]').contents().first().replaceWith('Send my enquiry');
-    q.find('div').filter((_,d)=>$(d).children().length===0&&/^We reply within 1 working day/.test(txt($,d))).text('Please leave out customer records, passwords and confidential documents. We’ll use your details to respond to your request. Read our Privacy Policy.');
-    q.find('.fl div').filter((_,d)=>/^Always open/.test(txt($,d))).remove();
-    q.find('div').filter((_,d)=>$(d).children().length===0&&/^Prefer to chat/.test(txt($,d))).text('Prefer a conversation?');
-    q.find('span').filter((_,s)=>/We read your request the same day/.test(txt($,s))).text('We review your request and the details you share');
-    q.find('span').filter((_,s)=>/Free teardown/.test(txt($,s))).text('We may ask a few questions about how you handle enquiries today');
-    q.find('span').filter((_,s)=>/clear quote and plan within 3 days/.test(txt($,s))).text('You get a written estimate before any work begins');
-    $('#r div').filter((_,d)=>$(d).children().length===0&&/^Is the quote really free/.test(txt($,d))).text('Do you give written quotes?').next().text('Yes. We confirm deliverables, timeline and total cost in writing before work begins.');
-  }
-  if(name==='Main'){
-    const q=$('#quote'); const tf=trainingFields($,q,q.find('input').first().attr('style')||''); if(tf) q.find('textarea').first().closest('div').after(tf);
-  }
-  if(name==='Free-Tools'){
-    $('#r section').each((_,s)=>{ const t=txt($,s); if(/^Find resources for/.test(t)) $(s).remove(); });
-    $('#r *').filter((_,e)=>$(e).children().length===0).each((_,e)=>{ const t=txt($,e);
-      const m={'Email revenue calculator':'Repeat order calculator','Subscribers':'Eligible past buyers','Repeat rate':'Expected repeat purchase rate','Estimated extra revenue / month':'Estimated sales from one repeat order per returning buyer','Monthly customers':'Eligible past buyers','Customers who buy again (%)':'Expected repeat purchase rate (%)','Email Revenue Calculator · Live':'Repeat order calculator · Live','Estimate your monthly email revenue and see your revenue gap.':'Estimate sales from one repeat order per returning buyer. This is gross sales, not revenue attributable to email.','Enter three numbers. We will estimate the extra monthly revenue.':'Enter three numbers. Example: 100 of 500 past buyers each place one ₦25,000 order, so estimated sales are ₦2,500,000. This excludes costs and returns.','Find the leaks ':'Find the leaks ','Quick calculators and checklists you can use today to see what repeat customers could be worth.':'Quick tools you can use today to see where enquiries get lost and what repeat orders could be worth.'}; if(m[t]) $(e).text(m[t]); });
-    const tr={'Monthly customers':'Eligible past buyers','Customers who buy again (%)':'Expected repeat purchase rate (%)','No spam, just the files you ask for':'No sign-up needed','Repeat rate':'Expected repeat purchase rate'};
-    $('#r *').contents().filter((_,n)=>n.type==='text').each((_,n)=>{ const t=n.data.trim(); if(tr[t]) n.data=tr[t]; });
-    $('#r a').filter((_,a)=>/^Try the Calculator$/.test(txt($,a))).contents().first().replaceWith('Try the calculator');
-    $('#r div').filter((_,d)=>/^PLAYBOOK/.test(txt($,d))&&/Download/.test(txt($,d))&&$(d).find('div').length<20).each((_,d)=>{ if($(d).closest('a,div').length) $(d).remove(); });
-  }
-  if(name==='Our-Work'){
-    $('#r h1').first().html(`See what changed <em style="${EMS}">for our clients</em>`);
-    $('#r h1').first().parent().find('p').first().text('Explore the problem behind each project, the work we did and the results the client tracked. Client work includes an abandoned checkout sequence for Odevie Genève.');
-    $('#r a').filter((_,a)=>/^Get a Free Quote$/.test(txt($,a))).contents().first().replaceWith('Discuss a similar project');
-    $('#r a').filter((_,a)=>/^Discuss a similar project$/.test(txt($,a))).attr('href','/contact#quote');
-  }
-  // footer links
-  const fmap={'Website Design & Fixes':'Websites','Email & Lifecycle Setup':'Email Marketing','14-Day Reset':'14-Day Follow-Up Reset','Workshops for Teams':'Team Workshops','Follow-Up & CRM Habits':'Sales & CRM','AI Tools for Teams':'AI at Work','Ecommerce & Retail':'E-commerce & Retail','Clinics & Healthcare':'Clinics & Healthcare','Case Studies':'Our Work'};
-  $('#r footer a').each((_,a)=>{ const t=txt($,a); if(fmap[t]) $(a).text(fmap[t]); });
-  $('#r footer a[href="/contact"]').each((_,a)=>{ if(!$(a).parent().find('a[href="/pricing"]').length){ $(a).before('<a href="/pricing" style="'+($(a).attr('style')||'')+'">Pricing</a><a href="/resources" style="'+($(a).attr('style')||'')+'">Resources</a>'); } });
-  $('#r footer a[href="/industries/smes-startups"]').each((_,a)=>{ if(!$(a).parent().find('a[href="/industries"]').length) $(a).after('<a href="/industries" style="'+($(a).attr('style')||'')+'">All 9 industries</a>'); });
 }

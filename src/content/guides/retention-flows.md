@@ -1,30 +1,13 @@
 ---
-title: "Five customer messages worth mapping"
-subtitle: "Decide which automated messages your customers need first."
+title: "The 5 Core Retention Flows"
+subtitle: "One complete build guide to post-purchase, activation, replenishment, VIP and referral, and win-back flows."
 category: Guide
-order: 6
+order: 2
 date: 2026-12-24
-readMinutes: 5
+readMinutes: 22
 hero: /img/shop-1.jpg
 heroAlt: Customer opening an online order
 ---
-
-- **Welcome:** send what the subscriber requested and answer one common question.
-- **Incomplete checkout:** help the shopper return to the saved order. Stop after purchase.
-- **After delivery:** share setup or care advice and explain how to get help.
-- **Replenishment:** use a realistic consumption period and offer an easy way to skip.
-- **Reactivation:** ask whether a previous customer still wants updates. Respect a decision to leave.
-
-Start with the message that solves your busiest support question. Write down the trigger, audience, owner and stop rule before switching it on.
-
-[Explore automated email](/services/email-lifecycle-setup)
-
-
----
-
-## Go deeper: the longer tutorial
-
-The original, longer version of this guide is below for anyone who wants the full build detail.
 
 Most brands don't have a retention problem so much as a missing-flow problem. Each stage of the customer journey has one core automated flow behind it. Wherever a flow is missing, that stage has nothing actively working on it, just hope.
 

@@ -7,7 +7,7 @@
   "dev": "astro dev",
   "build": "astro build",
   "preview": "astro preview",
-  "regen": "node tools/gen-pages.mjs && node tools/build.mjs && sed -i 's|src=\"logo-dark.png\"|src=\"/logo-dark.png\"|g; s|src=\"logo-light.png\"|src=\"/logo-light.png\"|g; s|src=\"./img/|src=\"/img/|g' src/fragments/*.html && node tools/fixes.mjs"
+  "regen": "node tools/build.mjs && sed -i 's|src=\"logo-dark.png\"|src=\"/logo-dark.png\"|g; s|src=\"logo-light.png\"|src=\"/logo-light.png\"|g; s|src=\"./img/|src=\"/img/|g' src/fragments/*.html && node tools/fixes.mjs"
  },
  "dependencies": {
   "astro": "^7.5.3"

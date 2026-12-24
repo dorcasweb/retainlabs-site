@@ -1,40 +1,13 @@
 ---
-title: "When should you send a text after an email?"
-subtitle: "Give each channel a job, write a stop rule and test three routes."
+title: "Email + SMS: The Orchestration Playbook"
+subtitle: "How to run email and SMS as one connected system: channel handoff logic, routing matrix and suppression rules."
 category: Guide
-order: 7
+order: 3
 date: 2026-12-24
-readMinutes: 5
-hero: /img/shop-1.jpg
-heroAlt: Phone showing messages
+readMinutes: 18
+hero: /img/ind-phone.jpg
+heroAlt: Business owner checking customer messages on a phone
 ---
-
-Imagine a customer receives a launch email, buys the product and then gets a text asking them to buy it again that evening. The problem begins with two schedules that never check each other.
-
-## Give each channel a job
-
-Use email when a customer needs details, comparisons or images. Reserve a text for a short, timely update the customer has chosen to receive.
-
-## Write a stop rule
-
-Before the second message goes out, check the current order status, channel preference and recent contact history. Remove anyone who already completed the action or opted out.
-
-## Test three routes
-
-Create sample records for someone who bought, someone who opted out of SMS and someone still deciding. Check what each receives. Only the eligible undecided person should receive a promotional reminder.
-
-## Review the week
-
-Put both send calendars side by side. Look at orders, replies, opt-outs and complaints. If a text adds little beyond the email, test the next campaign without it.
-
-[Plan my email and SMS campaigns](/services/retention-systems)
-
-
----
-
-## Go deeper: the longer tutorial
-
-The original, longer version of this guide is below for anyone who wants the full build detail.
 
 Most ecommerce brands run email and SMS as two separate channels that happen to message the same customer. Different tools, different calendars, often different people managing each one. The result is predictable: a customer gets an abandoned cart email at 2pm and the same abandoned cart SMS at 2:07pm, or gets a replenishment reminder by email the same week they already got one by text. Nothing about this is intentional. It's just what happens when two channels aren't talking to each other.
 
