@@ -70,3 +70,11 @@ div:has(>#mainnav)::before{content:'';position:absolute;z-index:-1;top:0;bottom:
 #wkrow::-webkit-scrollbar{height:8px}#wkrow::-webkit-scrollbar-thumb{background:#D5DECB;border-radius:8px}
 .wk[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.js .stg{opacity:1;transform:none}.pulse{animation:none}}
+
+.prose table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:15px;display:block;overflow-x:auto}
+.prose th{background:#02292E;color:#fff;text-align:left;padding:11px 14px;font-weight:600;white-space:nowrap}
+.prose td{padding:11px 14px;border-bottom:1px solid #E3E9DC;vertical-align:top;color:#2F4A4E}
+.prose tr:nth-child(even) td{background:#F6F9F1}
+.prose h3{margin:28px 0 10px;font-size:22px;letter-spacing:-0.01em}
+.prose strong{color:#02292E}
+.prose ol{margin:0 0 14px;padding-left:22px}.prose ol li{font-size:17.5px;line-height:1.75;color:#2F4A4E;margin-bottom:6px}

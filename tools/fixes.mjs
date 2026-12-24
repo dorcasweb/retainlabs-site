@@ -71,8 +71,8 @@ for(const f of files){
     const tr=$('#training'); const imgBox=tr.find('img').first().closest('div[style*="margin-top:8px"]');
     if(imgBox.length){ const rc=tr.find('div[style*="flex:1 1 380px"]').first(); imgBox.find('div').first().css('height','300px'); imgBox.css('margin-top','0'); imgBox.remove(); rc.prepend(imgBox); }
     // free-tools strip: playbook cards link to the guides
-    const GL={'The DTC Retention Playbook':'https://getretainlabs.com/resources/guides/dtc-retention-playbook','Email + SMS Orchestration Playbook':'https://getretainlabs.com/resources/guides/email-sms-orchestration'};
-    $('#r div[style*="border-radius:24px"]').each((_,d)=>{ const t=txt($,d); for(const k in GL){ if(t.startsWith(k)&&/Coming soon$/.test(t)&&$(d).find('a').length===0&&$(d).children().length<=5){ const st=$(d).attr('style')||''; let inner=$(d).html().replace(/Coming soon/,'Read the guide →'); $(d).replaceWith(`<a href="${GL[k]}" target="_blank" rel="noopener" class="lift" style="${st}">${inner}</a>`); } } });
+    const GL={'The DTC Retention Playbook':'/resources/guides/dtc-retention-playbook','Email + SMS Orchestration Playbook':'/resources/guides/email-sms-orchestration'};
+    $('#r div[style*="border-radius:24px"]').each((_,d)=>{ const t=txt($,d); for(const k in GL){ if(t.startsWith(k)&&/Coming soon$/.test(t)&&$(d).find('a').length===0&&$(d).children().length<=5){ const st=$(d).attr('style')||''; let inner=$(d).html().replace(/Coming soon/,'Read the guide →'); $(d).replaceWith(`<a href="${GL[k]}" class="lift" style="${st}">${inner}</a>`); } } });
     // playbooks
     by('Ideas to grow on').replaceWith(playbooksSection);
     // faq: keep two
