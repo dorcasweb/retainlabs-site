@@ -36,7 +36,7 @@ Commit and push. Cloudflare rebuilds the site automatically. Set `draft: true` t
 
 ## MailerLite setup
 1. Create three groups: **Newsletter** (The Follow-Up Brief), **Quote requests** and **Leak Check**.
-2. In the Quote requests group, add custom fields `company`, `phone`, `source`, `notes`, `leak_score`, `top_leak` (Subscribers > Fields).
+2. In the Quote requests group, add custom fields `company`, `phone`, `lead_source`, `notes`, `leak_score`, `top_leak` (Subscribers > Fields).
 3. Create an API token (Integrations > API) and add it to Cloudflare as `MAILERLITE_API_KEY`.
 4. Put the two group IDs in the variables above.
 
