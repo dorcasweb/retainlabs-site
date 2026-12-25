@@ -24,7 +24,7 @@ const url = site + (path === '/' ? '' : path);
 <link rel="stylesheet" href="/site.css">
 {path === '/404' && <meta name="robots" content="noindex">}
 </head>
-<body style="margin:0;background:#F8FAF4;font-family:Inter,system-ui,sans-serif;color:#02292E">
+<body class={path === '/' ? 'home' : ''} style="margin:0;background:#F8FAF4;font-family:Inter,system-ui,sans-serif;color:#02292E">
 <slot />
 <script is:inline src="/site.js" defer></script>
 <script is:inline src="/motion.js" defer></script>

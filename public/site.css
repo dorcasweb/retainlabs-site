@@ -128,3 +128,20 @@ a.lift:hover .gs{filter:none}
 .svcband .svc-card:hover span[style*="border-radius:50%"],.svcband .svc-grid:not(:hover) .svc-card:first-child span[style*="border-radius:50%"]{background:#02292E!important}
 .svcband .svc-card:hover>a,.svcband .svc-grid:not(:hover) .svc-card:first-child>a{color:#02292E!important}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* v6: visual rhythm: more air on the home page, tabs, hero kept to four elements */
+body.home section.rv:not(#top){padding-top:clamp(72px,9vw,128px)!important;padding-bottom:clamp(72px,9vw,128px)!important}
+body.home #top{padding-top:72px!important;padding-bottom:96px!important}
+body.home .svcband{margin:clamp(24px,4vw,56px) 0}
+body.home .svcband section.rv{padding-top:clamp(80px,9vw,128px)!important;padding-bottom:clamp(80px,9vw,128px)!important}
+.tabs-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 40px}
+.tab{border:1px solid #D5DECB;background:#fff;color:#02292E;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15.5px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:#02292E}
+.tab[aria-selected=true]{background:#02292E;color:#fff;border-color:#02292E}
+.svcband .tab{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.svcband .tab:hover{border-color:#AEDC31}
+.svcband .tab[aria-selected=true]{background:#AEDC31;color:#02292E;border-color:#AEDC31}
+.svc-col .svc-card{flex:0 0 auto!important}
+.svc-vis .gs{filter:grayscale(.35) contrast(1.04)}
+@media (max-width:640px){.tabs-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-left:-4px;margin-right:-4px}.tab{white-space:nowrap}}
+.bigprev{zoom:1.38}@media (max-width:640px){.bigprev{zoom:1.1}}

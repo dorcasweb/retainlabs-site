@@ -72,3 +72,15 @@ if(window.matchMedia('(min-width:900px)').matches){
  cards.forEach(function(c,i){c.style.position='sticky';c.style.top=(96+i*16)+'px';c.style.alignSelf='flex-start'});
 }
 })();
+
+/* 4. Tabs: [data-tabs] > .tabs-nav [role=tab] + [role=tabpanel]. Without JS every panel simply stacks. */
+(function(){
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+$$('[data-tabs]').forEach(function(root){
+ var tabs=$$('[role=tab]',root),panels=$$('[role=tabpanel]',root);if(tabs.length!==panels.length||!tabs.length)return;
+ function go(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[k].hidden=!on});if(focus)tabs[i].focus()}
+ tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i)});
+  t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go((i+1)%tabs.length,1);else if(e.key==='ArrowLeft')go((i+tabs.length-1)%tabs.length,1)})});
+ go(0);
+});
+})();
