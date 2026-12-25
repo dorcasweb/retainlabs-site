@@ -1,0 +1,56 @@
+/* RetainLabs motion layer: progressive enhancement only. Nothing here changes content; with JS off or
+   reduced motion on, the page reads exactly as written. */
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var clamp=function(n,a,b){return Math.max(a,Math.min(b,n))};
+
+/* 1. Scroll-linked word reveal. Words start faint and darken as the paragraph scrolls through view.
+      Opt in with data-words, or it is applied to the two lead paragraphs below by their opening words. */
+var LEADS=['Many businesses and organisations still struggle','RetainLabs was founded by'];
+$$('p').forEach(function(p){var t=p.textContent.trim();if(LEADS.some(function(l){return t.indexOf(l)===0}))p.setAttribute('data-words','')});
+var blocks=[];
+if(!reduce){
+ $$('[data-words]').forEach(function(el){
+  var words=[];
+  (function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+   if(c.nodeType===3){var frag=document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(function(part){if(!part)return;
+     if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part))}
+     else{var s=document.createElement('span');s.className='w';s.textContent=part;words.push(s);frag.appendChild(s)}});
+    n.replaceChild(frag,c)}
+   else if(c.nodeType===1)walk(c)})})(el);
+  if(words.length)blocks.push({el:el,words:words,n:words.length,lit:-1});
+ });
+}
+var ticking=false;
+function paintWords(){ticking=false;var vh=window.innerHeight;
+ blocks.forEach(function(b){var r=b.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+  var p=clamp((vh*.9-r.top)/((vh*.4)+r.height),0,1),k=Math.round(p*b.n);
+  if(k===b.lit)return;b.lit=k;b.words.forEach(function(w,i){w.classList.toggle('on',i<k)})})}
+function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>24);if(!ticking){ticking=true;requestAnimationFrame(paintWords)}}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+
+/* 2. Cursor label. A small lime dot follows the pointer and grows into a labelled pill over
+      cards, the hero background and the reveal paragraphs. Fine pointers only. */
+if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ var cur=document.createElement('div');cur.id='mcur';cur.setAttribute('aria-hidden','true');
+ var lab=document.createElement('span');cur.appendChild(lab);document.body.appendChild(cur);
+ var x=-100,y=-100,cx=x,cy=y,label='',mode='dot';
+ function setMode(m,t){if(m===mode&&t===label)return;mode=m;label=t;cur.className=m;lab.textContent=t}
+ document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cur.style.opacity=1;
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('input,textarea,select,label'))return setMode('off','');
+  var custom=t.closest('[data-cursor]');
+  if(custom)return setMode('pill',custom.getAttribute('data-cursor'));
+  if(t.closest('.mq'))return setMode('dot','');
+  if(t.closest('a.lift,.lift a,.wk'))return setMode('pill','View');
+  if(t.closest('[data-words]'))return setMode('pill','Read');
+  if(t.closest('a,button'))return setMode('dot','');
+  if(t.closest('#top'))return setMode('pill','Scroll');
+  setMode('dot','')},{passive:true});
+ document.addEventListener('mouseleave',function(){cur.style.opacity=0});
+ (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) translate(-50%,-50%)';requestAnimationFrame(loop)})();
+ document.documentElement.classList.add('has-cursor');
+}
+})();

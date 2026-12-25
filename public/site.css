@@ -84,3 +84,17 @@ section.rv:not(#top),section[style*="max-width:1240px"]:not(#top),section[style*
 section > h2,section > div > h2{margin-bottom:28px}
 .prose p{margin-bottom:20px}
 @media (max-width:760px){section.rv:not(#top){padding-left:20px!important;padding-right:20px!important}}
+
+/* motion layer (see motion.js) */
+.w{opacity:.2;transition:opacity .3s ease}
+.w.on{opacity:1}
+body.scrolled div:has(>#mainnav)::before{box-shadow:0 10px 30px rgba(2,41,46,.08)}
+#mcur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:14px;height:14px;border-radius:50%;background:#AEDC31;border:1.5px solid rgba(2,41,46,.55);display:flex;align-items:center;justify-content:center;opacity:0;transition:width .25s cubic-bezier(.2,.7,.2,1),height .25s cubic-bezier(.2,.7,.2,1),opacity .2s,background .2s}
+#mcur span{font:700 12px/1 Inter,system-ui,sans-serif;color:#02292E;letter-spacing:.01em;opacity:0;transition:opacity .15s}
+#mcur.pill{width:68px;height:68px;border-color:transparent}
+#mcur.pill span{opacity:1}
+#mcur.off{width:0;height:0;border-width:0}
+/* card imagery eases in on hover */
+.lift img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lift:hover img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.w{opacity:1}#mcur{display:none}.lift:hover img{transform:none}}
