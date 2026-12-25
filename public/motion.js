@@ -54,3 +54,21 @@ if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.documentElement.classList.add('has-cursor');
 }
 })();
+
+/* 3. Result visuals: ring draws, bars grow, and result cards stack as you scroll (desktop). */
+(function(){
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function play(card){
+ $$('[data-ring]',card).forEach(function(c){c.style.strokeDashoffset=(527.8*(1-(+c.getAttribute('data-ring'))/100)).toFixed(1)});
+ $$('[data-vbar]',card).forEach(function(b){b.style.height=b.getAttribute('data-vbar')+'%'});
+ $$('[data-count]',card).forEach(function(el){if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');var to=+el.getAttribute('data-count'),t0=null;(function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1500,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())})}
+var cards=$$('[data-stack]');
+if(!cards.length)return;
+if(reduce||!('IntersectionObserver' in window)){cards.forEach(function(c){play(c);$$('[data-count]',c).forEach(function(e){e.textContent=e.getAttribute('data-count')})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target)}})},{threshold:.35});
+cards.forEach(function(c){io.observe(c)});
+if(window.matchMedia('(min-width:900px)').matches){
+ cards.forEach(function(c,i){c.style.position='sticky';c.style.top=(96+i*16)+'px';c.style.alignSelf='flex-start'});
+}
+})();
