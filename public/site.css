@@ -98,3 +98,7 @@ body.scrolled div:has(>#mainnav)::before{box-shadow:0 10px 30px rgba(2,41,46,.08
 .lift img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .lift:hover img{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.w{opacity:1}#mcur{display:none}.lift:hover img{transform:none}}
+
+/* official lockup is wider and lighter than the old one: give it a little more height in the header */
+@media (min-width:1381px){div:has(>#mainnav)>a:first-child img{height:50px!important}}
+@media (max-width:1180px){div:has(>#mainnav)>a:first-child img{height:42px!important}}
