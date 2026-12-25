@@ -102,3 +102,29 @@ body.scrolled div:has(>#mainnav)::before{box-shadow:0 10px 30px rgba(2,41,46,.08
 /* official lockup is wider and lighter than the old one: give it a little more height in the header */
 @media (min-width:1381px){div:has(>#mainnav)>a:first-child img{height:50px!important}}
 @media (max-width:1180px){div:has(>#mainnav)>a:first-child img{height:42px!important}}
+
+/* v5: design-inspiration pass (dark marquee band, lime accents, monochrome photography) */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 18s linear infinite}
+.hbadge:hover .spin{animation-duration:6s}
+.gs{filter:grayscale(1) contrast(1.06);transition:filter .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+a.lift:hover .gs{filter:none}
+.svcband{background:#02292E;margin:24px 0;border-radius:0}
+.svcband h2{color:#fff!important}
+.svcband h2 em{color:#AEDC31!important}
+.svcband p{color:#B9C9C6!important}
+.svcband .svc-card{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;color:#fff;transition:background .25s,transform .25s,box-shadow .25s}
+.svcband .svc-card div{color:#C9D6D3!important}
+.svcband .svc-card>div:nth-child(2){color:#fff!important}
+.svcband .svc-card>div:first-child span:first-child{background:#AEDC31!important;color:#02292E!important}
+.svcband .svc-card>div:first-child span:last-child{color:#F2B8A6!important}
+.svcband .svc-card span[style*="border-radius:50%"]{background:#AEDC31!important}
+.svcband .svc-card>a{color:#AEDC31!important}
+.svcband .svc-card:hover,.svcband .svc-grid:not(:hover) .svc-card:first-child{background:#AEDC31!important;border-color:#AEDC31!important}
+.svcband .svc-grid:hover .svc-card:first-child:not(:hover){background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important}
+.svcband .svc-card:hover div,.svcband .svc-card:hover>div:nth-child(2),.svcband .svc-grid:not(:hover) .svc-card:first-child div{color:#02292E!important}
+.svcband .svc-card:hover>div:first-child span:last-child,.svcband .svc-grid:not(:hover) .svc-card:first-child>div:first-child span:last-child{color:#7A2F1F!important}
+.svcband .svc-card:hover>div:first-child span:first-child,.svcband .svc-grid:not(:hover) .svc-card:first-child>div:first-child span:first-child{background:#02292E!important;color:#fff!important}
+.svcband .svc-card:hover span[style*="border-radius:50%"],.svcband .svc-grid:not(:hover) .svc-card:first-child span[style*="border-radius:50%"]{background:#02292E!important}
+.svcband .svc-card:hover>a,.svcband .svc-grid:not(:hover) .svc-card:first-child>a{color:#02292E!important}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
