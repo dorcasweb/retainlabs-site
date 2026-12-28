@@ -13,12 +13,26 @@ const glass = (pos, icon, big, small) => `<div class="glass fl${pos.n}" style="$
 const iFolder = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#02292E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 const iMail = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#02292E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>';
 
+
+// ---- Palette (v8): near black #0C100C, lime #A9F43D, deep green #193C12, white. Applied to built html/css/js so the sources stay untouched.
+const PALETTE = [
+  ['#02292E', '#0C100C'], ['#011C20', '#070B07'], ['#AEDC31', '#A9F43D'], ['#4F7A00', '#2D7A12'],
+  ['#EAF5C9', '#E9FBCB'], ['#D7EBA0', '#C9F27A'], ['#D8EAE8', '#DDF0D2'], ['#D3E8E6', '#D3EDC3'], ['#E4F2BF', '#E3F8BC'],
+  ['#1B4A4F', '#193C12'], ['#2F4A4E', '#2A3A2A'], ['#4A6063', '#4B574A'], ['#B9C9C6', '#B6C4B3'], ['#C9D6D3', '#CBD6C8'], ['#CBD8D5', '#D3DCCB'],
+  ['rgba(2,41,46', 'rgba(12,16,12'], ['rgba(174,220,49', 'rgba(169,244,61'], ['rgba(120,196,192', 'rgba(150,222,120'], ['rgba(130,200,196', 'rgba(150,222,120'],
+].map(([a, b]) => [new RegExp(a.replace(/[()#.]/g, m => '\\' + m), 'gi'), b]);
+const recolor = str => PALETTE.reduce((t, [re, b]) => t.replace(re, b), str);
+const walkAll = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'img' || e.name === 'brand' ? [] : walkAll(d + e.name + '/')) : [d + e.name]);
+for (const f of walkAll('dist/').filter(x => /\.(css|js)$/.test(x))) { const t = fs.readFileSync(f, 'utf8'), u = recolor(t); if (u !== t) fs.writeFileSync(f, u); }
+
+const CTAS = `<div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px"><a href="https://wa.me/2347031569653" target="_blank" rel="noopener" class="btn" style="display:inline-flex;align-items:center;gap:12px;background:#0C100C;color:#fff;padding:15px 18px 15px 24px;border-radius:999px;font-weight:700;font-size:16px">Chat on WhatsApp<span style="width:28px;height:28px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C100C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="/contact#quote" class="btn" style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0C100C;border:1px solid #0C100C;padding:15px 22px 15px 26px;border-radius:999px;font-weight:700;font-size:16px">Book a free consultation</a></div>`;
 let changed = 0;
 for (const f of walk(dir)) {
-  const html = fs.readFileSync(f, 'utf8');
+  const html = recolor(fs.readFileSync(f, 'utf8'));
   const $ = cheerio.load(html);
   const wrap = $('body').children('div').filter((_, d) => /overflow-x:\s*clip/.test($(d).attr('style') || '')).first();
-  if (!wrap.length || wrap.hasClass('pg')) continue;
+  if (!wrap.length) { fs.writeFileSync(f, html); continue; }
+  if (wrap.hasClass('pg')) continue;
   wrap.attr('id', 'pg').addClass('pg');
 
   wrap.children().each((i, el) => {
@@ -39,6 +53,19 @@ for (const f of walk(dir)) {
     if ((only && /background:/.test(onlyStyle) && /border-radius/.test(onlyStyle))) return addClass($e, 'pnl-bare');
     addClass($e, 'pnl');
   });
+
+  // v8 hooks
+  wrap.find('.pnl-hero h1').first().parent().addClass('hero-txt');
+  wrap.children('section').each((_, e) => { const t = txt($, e);
+    if (/^Two ways to work with us/.test(t)) $(e).addClass('ways');
+    if (/^Good work should produce/.test(t)) $(e).addClass('res');
+    if ($(e).attr('id') === 'quote' && $(e).hasClass('pnl-bare')) {
+      $(e).addClass('quote-lime');
+      $(e).find('p').first().after(CTAS);
+    } });
+  if (f === dir + 'contact/index.html') {
+    wrap.children('section.pnl-hero').first().after(`<section class="pnl-bare quote-lime talk"><div style="background:#fff;border-radius:36px;padding:48px;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;justify-content:space-between;box-sizing:border-box"><div style="flex:1 1 380px;min-width:0"><h2 style="margin:0 0 10px;font-size:40px;line-height:1.05;letter-spacing:-0.03em">Prefer a <em style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.12em;color:#193C12">chat?</em></h2><p style="margin:0;font-size:17px;line-height:1.6">Message us on WhatsApp or book a free consultation and we will take it from there.</p></div>${CTAS}</div></section>`);
+  }
 
   // eyebrow chips get a lime dot (reference style)
   $('#pg [style*="background:#EAF5C9"]').each((_, e) => {

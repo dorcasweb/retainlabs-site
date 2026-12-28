@@ -182,3 +182,55 @@ html body #pg .pnl .lift:hover{box-shadow:0 24px 50px -24px rgba(2,41,46,.28)}
 @media(max-width:640px){html body #pg>section.pnl.pnl.pnl,html body #pg>section.pnl-hero.pnl-hero,html body #pg>.band,html body #pg>.ftr>div:first-child,html body #pg>section.pnl-bare>div[style*="border-radius"]{border-radius:28px!important}.glass{padding:10px 14px 10px 10px}.glass .gb{font-size:20px}.glass .gs2{font-size:11px}.glass .gi{width:32px;height:32px;border-radius:11px}}
 html body #pg>.hdr{border-color:#D9E3CC}
 @media(max-width:520px){html body #pg>.hdr .mainnav:not(.open)~a.btn{display:none!important}html body #pg>.hdr{border-radius:28px;padding:8px 10px 8px 16px!important}}
+
+/* ===== v8: dark hero, compact nav, editorial services, image-led two paths, dark results, lime contact ===== */
+html body #pg>section#top.pnl-hero,html body #pg>section.pnl-hero.pnl-hero{background:radial-gradient(900px 520px at 88% -10%,rgba(169,244,61,.2),transparent 62%),radial-gradient(700px 500px at -5% 110%,rgba(25,60,18,.9),transparent 60%),#0C100C;border-color:rgba(255,255,255,.07);box-shadow:0 40px 80px -40px rgba(12,16,12,.7)}
+.pnl-hero>div[style*="filter:blur"]{background:#A9F43D!important;opacity:.14!important}
+.pnl-hero>div[style*="filter:blur"]~div[style*="filter:blur"]{background:#2D7A12!important;opacity:.35!important}
+.hero-txt{color:#fff}
+.hero-txt h1{color:#fff!important}.hero-txt h1 em,.hero-txt em{color:#A9F43D!important}
+.hero-txt [style*="color"]:not(.btn):not(.btn *):not(em){color:#B6C4B3!important}
+.hero-txt a:not(.btn){color:#A9F43D!important}
+.hero-txt a.btn[style*="background:#0C100C"]{background:#A9F43D!important;color:#0C100C!important}
+.hero-txt a.btn[style*="background:#0C100C"] span{background:rgba(12,16,12,.14)!important}
+.hero-txt a.btn[style*="background:#0C100C"] svg{stroke:#0C100C}
+.hero-txt a.btn[style*="background:#fff"]{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.4)!important}
+.hero-txt a.btn[style*="background:#fff"] svg{stroke:#fff}
+.hero-txt [style*="background:#A9F43D"],.hero-txt [style*="background:#D3E8E6"]{color:#0C100C!important}
+.pnl-hero .chip{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,255,255,.18)}
+/* compact navigation */
+html body #pg>.hdr{padding:6px 8px 6px 18px!important;top:10px!important}
+html body #pg>.hdr>a:first-child img{height:36px!important}
+html body #pg>.hdr .mainnav>a,html body #pg>.hdr .mainnav .dd-btn{font-size:14px!important;padding:8px 11px!important}
+html body #pg>.hdr>a.btn{padding:11px 10px 11px 18px!important;font-size:14px!important}
+html body #pg>.hdr>a.btn span{width:24px!important;height:24px!important}
+/* services: editorial rows instead of cards */
+html body #pg .svcband .svc-card,html body #pg .svcband .svc-card:hover,html body #pg .svcband .svc-grid:not(:hover) .svc-card:first-child,html body #pg .svcband .svc-grid:hover .svc-card:first-child:not(:hover){background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.18)!important;border-radius:0!important;padding:30px 0 28px!important;box-shadow:none!important;transform:none!important}
+html body #pg .svcband .svc-card div,html body #pg .svcband .svc-card:hover div,html body #pg .svcband .svc-grid:not(:hover) .svc-card:first-child div{color:#CBD6C8!important}
+html body #pg .svcband .svc-card>div:nth-child(2),html body #pg .svcband .svc-card:hover>div:nth-child(2),html body #pg .svcband .svc-grid:not(:hover) .svc-card:first-child>div:nth-child(2){color:#fff!important;font-size:30px!important;line-height:1.1!important;letter-spacing:-.025em!important;font-weight:700!important}
+html body #pg .svcband .svc-card:hover>div:nth-child(2){color:#A9F43D!important}
+html body #pg .svcband .svc-card>div:first-child span:first-child,html body #pg .svcband .svc-card:hover>div:first-child span:first-child,html body #pg .svcband .svc-grid:not(:hover) .svc-card:first-child>div:first-child span:first-child{background:#A9F43D!important;color:#0C100C!important}
+html body #pg .svcband .svc-card>a,html body #pg .svcband .svc-card:hover>a,html body #pg .svcband .svc-grid:not(:hover) .svc-card:first-child>a{color:#A9F43D!important;font-weight:700}
+html body #pg .svcband .svc-card span[style*="border-radius:50%"],html body #pg .svcband .svc-card:hover span[style*="border-radius:50%"]{background:#A9F43D!important}
+/* hire vs train: two distinct image-led cards */
+html body #pg .ways .lift:first-child{background:#193C12!important}
+html body #pg .ways .lift:nth-child(2),html body #pg .ways .lift:nth-child(2):hover{background:#A9F43D!important;border-color:#A9F43D!important;color:#0C100C!important}
+html body #pg .ways .lift:nth-child(2) :is(div,p,span,h3){color:#0C100C!important}
+html body #pg .ways .lift:nth-child(2) a.btn{background:#0C100C!important;color:#fff!important}
+html body #pg .ways .lift:nth-child(2) a.btn span{background:rgba(255,255,255,.2)!important}
+.ways .lift>div:first-child[style*="height:210px"]{height:300px!important}
+@media(max-width:640px){.ways .lift>div:first-child[style*="height:210px"]{height:220px!important}}
+/* results: prominent, dark green */
+html body #pg>section.res.res.res{background:#193C12!important;border-color:rgba(255,255,255,.08)}
+.res>div:first-child h2{color:#fff}.res h2 em{color:#A9F43D!important}
+.res>p{color:#B6C4B3!important}
+.res [style*="font-size:64px"]{color:#A9F43D;font-size:clamp(52px,7vw,84px)!important}
+.res [style*="margin-top:10px;font-size:15px"]{color:#CBD6C8!important}
+.res [style*="border-top:1px solid"][style*="padding:44px 8px 8px"]{border-top-color:rgba(255,255,255,.16)!important}
+.res [style*="linear-gradient(135deg,#E3F8BC"]{background:#A9F43D!important}
+/* contact: high-contrast lime */
+html body #pg>section.quote-lime>div{background:#A9F43D!important;border-color:#A9F43D!important}
+html body #pg>section.quote-lime.talk>div{background:#A9F43D!important}
+.quote-lime h2,.quote-lime p{color:#0C100C!important}.quote-lime h2 em{color:#193C12!important}
+.quote-lime p a{color:#0C100C!important}
+.quote-lime .ctas a:first-child{background:#0C100C!important;color:#fff!important}
