@@ -63,6 +63,20 @@ for (const f of walk(dir)) {
       $(e).addClass('quote-lime');
       $(e).find('p').first().after(CTAS);
     } });
+
+  // work fan on the results section
+  const res = wrap.children('section.res').first();
+  if (res.length) {
+    const h2 = res.find('h2').first().clone(), para = res.children('p').first().clone();
+    const link = res.find('a[href="/our-work"]').first();
+    const href = link.attr('href') || '/our-work';
+    const C = [['vr-browse', 'Browse recovery', '-8deg', '34px', 220, 330, 1], ['vr-checkout', 'Checkout flow', '0deg', '-6px', 268, 410, 4], ['vr-welcome', 'Welcome flow', '6deg', '22px', 232, 350, 3], ['vr-review', 'Review request', '10deg', '54px', 196, 300, 2]];
+    const cards = C.map(([k, t, r, y, w, h, z]) => `<a class="wkc" href="${href}" style="--r:${r};--y:${y};--w:${w}px;--h:${h}px;--z:${z}" aria-label="${t}"><img src="/img/work/${k}.jpg" alt="${t}" loading="lazy"><i>View</i><b>${t}</b></a>`).join('');
+    const head = res.children('div').first();
+    para.removeAttr('style'); h2.removeAttr('style');
+    head.replaceWith(`<div class="workhead"><div class="wtext"><span class="chip" style="font-size:13px;font-weight:600;border-radius:999px;padding:6px 14px">Our work</span>${$.html(h2)}${$.html(para)}<a href="${href}" class="btn" style="display:inline-flex;align-items:center;gap:12px;background:#0C100C;color:#fff;padding:15px 18px 15px 26px;border-radius:999px;font-weight:700;font-size:16px">See all case studies<span style="width:28px;height:28px;border-radius:50%;background:#A9F43D;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C100C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><div class="fan">${cards}</div></div>`);
+    res.children('p').first().remove();
+  }
   if (f === dir + 'contact/index.html') {
     wrap.children('section.pnl-hero').first().after(`<section class="pnl-bare quote-lime talk"><div style="background:#fff;border-radius:36px;padding:48px;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center;justify-content:space-between;box-sizing:border-box"><div style="flex:1 1 380px;min-width:0"><h2 style="margin:0 0 10px;font-size:40px;line-height:1.05;letter-spacing:-0.03em">Prefer a <em style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.12em;color:#193C12">chat?</em></h2><p style="margin:0;font-size:17px;line-height:1.6">Message us on WhatsApp or book a free consultation and we will take it from there.</p></div>${CTAS}</div></section>`);
   }
@@ -81,6 +95,7 @@ for (const f of walk(dir)) {
       if (/Follow-up rhythm|Reorder reminder/.test(t)) $(e).remove();
     });
     const holder = hero.find('img[src="/img/shop.jpg"]').parent().parent();
+    holder.prepend('<span class="hero-orb"></span><span class="hero-ring"></span>');
     holder.append(glass({ n: 2, css: 'right:-18px;top:64px' }, iFolder, '200+', 'Projects completed'));
     holder.append(glass({ n: 3, css: 'right:-6px;bottom:84px' }, iMail, '61%', 'Email open rate, up from 38%'));
   }

@@ -44,7 +44,7 @@ if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
   var custom=t.closest('[data-cursor]');
   if(custom)return setMode('pill',custom.getAttribute('data-cursor'));
   if(t.closest('.mq'))return setMode('dot','');
-  if(t.closest('a.lift,.lift a,.wk'))return setMode('pill','View');
+  if(t.closest('a.lift,.lift a,.wk,.wkc'))return setMode('pill','View');
   if(t.closest('[data-words]'))return setMode('pill','Read');
   if(t.closest('a,button'))return setMode('dot','');
   if(t.closest('#top'))return setMode('pill','Scroll');
