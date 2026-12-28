@@ -1,5 +1,7 @@
 // v7 look: floating rounded panels, glass header, chips with dots, glass stat cards in the hero.
 // Runs after `astro build` (see package.json) over dist/**/*.html, so hand-built and generated pages all get the same look. Idempotent.
+import { homeV10 } from './home-v10.mjs';
+import { ourWorkV10 } from './ourwork-v10.mjs';
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
 const dir = 'dist/';
@@ -87,18 +89,11 @@ for (const f of walk(dir)) {
     if (/border-radius:999px/.test($e.attr('style') || '') && $e.children().length === 0 && txt($, e).length < 48) $e.addClass('chip');
   });
 
-  // home hero: replace the two mini UI cards with glass proof cards
-  if (f === dir + 'index.html') {
-    const hero = $('#pg .pnl-hero').first();
-    hero.find('.fl2, .fl3, .fl').each((_, e) => {
-      const t = txt($, e);
-      if (/Follow-up rhythm|Reorder reminder/.test(t)) $(e).remove();
-    });
-    const holder = hero.find('img[src="/img/shop.jpg"]').parent().parent();
-    holder.prepend('<span class="hero-orb"></span><span class="hero-ring"></span>');
-    holder.append(glass({ n: 2, css: 'right:-18px;top:64px' }, iFolder, '200+', 'Projects completed'));
-    holder.append(glass({ n: 3, css: 'right:-6px;bottom:84px' }, iMail, '61%', 'Email open rate, up from 38%'));
-  }
+  if (f === dir + 'index.html') homeV10($);
+  if (f === dir + 'our-work/index.html') ourWorkV10($);
+
+  // counters: markup carries the final value, so it is right even if the animation never runs
+  $('[data-count]').each((_, e) => { $(e).text($(e).attr('data-count')); });
 
   fs.writeFileSync(f, $.html());
   changed++;
