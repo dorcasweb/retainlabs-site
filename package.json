@@ -5,7 +5,7 @@
  "version": "1.0.0",
  "scripts": {
   "dev": "astro dev",
-  "build": "astro build",
+  "build": "astro build && node tools/panels.mjs",
   "preview": "astro preview",
   "regen": "node tools/build.mjs && sed -i 's|src=\"logo-dark.png\"|src=\"/logo-dark.png\"|g; s|src=\"logo-light.png\"|src=\"/logo-light.png\"|g; s|src=\"./img/|src=\"/img/|g' src/fragments/*.html && node tools/fixes.mjs"
  },

@@ -145,3 +145,40 @@ body.home .svcband section.rv{padding-top:clamp(80px,9vw,128px)!important;paddin
 .svc-vis .gs{filter:grayscale(.35) contrast(1.04)}
 @media (max-width:640px){.tabs-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-left:-4px;margin-right:-4px}.tab{white-space:nowrap}}
 .bigprev{zoom:1.38}@media (max-width:640px){.bigprev{zoom:1.1}}
+
+/* ===== v7: floating panels, glass header, soft gradient background (reference look) ===== */
+body{background:#F1F6E8!important}
+#pg{background:transparent!important}
+#pg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(760px 520px at 4% 4%,rgba(174,220,49,.34),transparent 62%),
+ radial-gradient(720px 560px at 100% 16%,rgba(120,196,192,.32),transparent 62%),
+ radial-gradient(900px 640px at 30% 62%,rgba(174,220,49,.16),transparent 65%),
+ radial-gradient(820px 600px at 96% 96%,rgba(120,196,192,.26),transparent 62%),#F3F8EA}
+html body #pg>.topbar{font-size:13.5px;padding:9px 16px}
+/* header: floating glass pill */
+html body #pg>.hdr{position:sticky;top:12px!important;width:calc(100% - 40px);max-width:1296px!important;margin:14px auto 0!important;padding:9px 12px 9px 22px!important;box-sizing:border-box;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid #E3E9DC;border-radius:999px;box-shadow:0 22px 50px -22px rgba(2,41,46,.38),0 2px 6px rgba(2,41,46,.06)}
+@media(max-width:1180px){html body #pg>.hdr{border-radius:30px;padding:10px 14px 10px 18px!important}}
+/* panels */
+html body #pg>section.pnl.pnl.pnl,html body #pg>section.pnl-hero.pnl-hero{width:calc(100% - 40px);max-width:1296px!important;margin:20px auto!important;box-sizing:border-box;border-radius:44px;border:1px solid rgba(255,255,255,.95);box-shadow:0 30px 70px -36px rgba(2,41,46,.22),0 2px 6px rgba(2,41,46,.04),0 1px 0 #fff inset}
+html body #pg>section.pnl.pnl.pnl{padding:clamp(40px,5.5vw,84px) clamp(20px,4.6vw,68px)!important;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html body #pg>section#top.pnl-hero,html body #pg>section.pnl-hero.pnl-hero{padding:clamp(34px,5vw,76px) clamp(20px,4.6vw,68px)!important;background:linear-gradient(135deg,rgba(255,255,255,.94) 0%,rgba(246,251,232,.88) 55%,rgba(229,243,238,.9) 100%);overflow:hidden}
+html body #pg>section.pnl-bare{width:calc(100% - 40px);max-width:1296px!important;margin:20px auto!important;padding:0!important;box-sizing:border-box}
+html body #pg>section.pnl-bare>div[style*="border-radius"]{border-radius:44px!important;box-shadow:0 30px 70px -36px rgba(2,41,46,.22),0 2px 6px rgba(2,41,46,.04)}
+html body #pg>.tick{width:calc(100% - 40px);max-width:1296px!important;margin:20px auto!important;padding:18px 0!important;border-radius:999px;box-sizing:border-box;box-shadow:0 24px 50px -28px rgba(2,41,46,.5)}
+html body #pg>.band{width:calc(100% - 40px);max-width:1296px!important;margin:20px auto!important;border-radius:44px;overflow:hidden;background:#02292E;box-shadow:0 34px 70px -34px rgba(2,41,46,.55)}
+html body #pg>.ftr{width:calc(100% - 40px);max-width:1296px!important;margin:20px auto 0!important;padding:0 0 26px!important;box-sizing:border-box}
+html body #pg>.ftr>div:first-child{border-radius:44px!important}
+/* cards inside panels: soft tint like the reference */
+html body #pg .pnl [style*="background:#fff"][style*="border:1px solid #E3E9DC"]{background:#F6F9EF!important;border-color:#E6ECDC!important}
+html body #pg .pnl .lift:hover{box-shadow:0 24px 50px -24px rgba(2,41,46,.28)}
+/* chips with a dot */
+.chip{background:#fff!important;color:#02292E!important;border:1px solid #E3E9DC;display:inline-flex!important;align-items:center;gap:8px;box-shadow:0 1px 2px rgba(2,41,46,.05)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#AEDC31;box-shadow:0 0 0 3px rgba(174,220,49,.3)}
+/* glass stat cards */
+.glass{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:13px 20px 13px 13px;border-radius:22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 44px -18px rgba(2,41,46,.38)}
+.glass .gi{width:40px;height:40px;border-radius:14px;background:#AEDC31;display:flex;align-items:center;justify-content:center;flex:none}
+.glass .gb{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1;color:#02292E}
+.glass .gs2{font-size:12.5px;color:#4A6063;margin-top:4px;line-height:1.25}
+@media(max-width:640px){html body #pg>section.pnl.pnl.pnl,html body #pg>section.pnl-hero.pnl-hero,html body #pg>.band,html body #pg>.ftr>div:first-child,html body #pg>section.pnl-bare>div[style*="border-radius"]{border-radius:28px!important}.glass{padding:10px 14px 10px 10px}.glass .gb{font-size:20px}.glass .gs2{font-size:11px}.glass .gi{width:32px;height:32px;border-radius:11px}}
+html body #pg>.hdr{border-color:#D9E3CC}
+@media(max-width:520px){html body #pg>.hdr .mainnav:not(.open)~a.btn{display:none!important}html body #pg>.hdr{border-radius:28px;padding:8px 10px 8px 16px!important}}
