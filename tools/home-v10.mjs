@@ -1,3 +1,4 @@
+import { websiteCardsHome } from './ourwork-v10.mjs';
 // Home page v10: dark editorial hero, varied section layouts, shorter page.
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -47,6 +48,10 @@ export function homeV10($) {
 
   // training: full-bleed dark
   by(/^RetainLabs Training & Development/).addClass('trn');
+
+  // website proof before the email results
+  const resSec = pg.children('section.res').first();
+  resSec.before(`<section class="rv pnl webs"><div class="webs-head"><div><span class="chip" style="font-size:13px;font-weight:600;border-radius:999px;padding:6px 14px">Websites we build</span><h2>Websites that turn visitors into <em>enquiries.</em></h2><p>Concept designs for the kinds of businesses we work with: clear services, WhatsApp built in and a simple way to get in touch.</p></div><a class="btn webs-all" href="/our-work#portfolio">See all website concepts <span aria-hidden="true">→</span></a></div><div class="webs-grid">${websiteCardsHome(['zuri', 'bright', 'ember'])}</div><p class="concept-note">Concept projects use fictional brands to show the type of site we build. They are not client work.</p></section>`);
 
   // results: drop the duplicated quote cards (testimonials follow)
   const res = pg.children('section.res').first();

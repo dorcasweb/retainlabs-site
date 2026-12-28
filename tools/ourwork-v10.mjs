@@ -12,6 +12,8 @@ const preview = c => `<div class="bfw" style="background:${c.a}"><div class="bf"
 
 const card = c => `<div class="lift wk" data-cat="web" style="background:#fff;border:1px solid #E3E9DC;border-radius:28px;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">${preview(c)}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="concept-tag">Concept project</span><span style="font-size:13px;font-weight:600;color:#2D7A12">${c.type}</span></div><div style="font-weight:700;font-size:20px">${c.title}</div><div style="font-size:13px;color:#4B574A;line-height:1.5">${c.desc}</div><div style="margin-top:auto;border-top:1px solid #E3E9DC;padding-top:14px"><div style="font-size:12px;font-weight:600;color:#4B574A">Scope</div><div style="font-size:16px;font-weight:700">${c.scope}</div></div></div>`;
 
+export const websiteCardsHome = names => CONCEPTS.filter(c => names.includes(c.k)).map(c => card(c).replace(' wk" data-cat="web"', '"')).join('');
+
 const CATS = { 'All': 'all', 'Case studies': 'case', 'Email design': 'email', 'Websites': 'web', 'WhatsApp follow-up': 'wa' };
 
 export function ourWorkV10($) {
